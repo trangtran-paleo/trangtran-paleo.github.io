@@ -8,175 +8,608 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%234a7c7e'/><path d='M0,42 Q15,30 30,42 Q45,54 60,42 Q75,30 100,42 L100,100 L0,100 Z' fill='%231a2e3b'/><rect x='8' y='55' width='84' height='7' fill='%236b4f3a' opacity='0.8'/><rect x='8' y='67' width='84' height='5' fill='%238b7355' opacity='0.7'/><rect x='8' y='77' width='84' height='7' fill='%236b4f3a' opacity='0.6'/></svg>">
 
   <style>
-    .publication-heading {
+
+    /* ====================================== */
+    /* SECTION HEADINGS                       */
+    /* ====================================== */
+
+    .section-heading {
       font-family: 'Source Code Pro', monospace;
-      font-size: 1.2rem;
-      color: var(--seafoam);
-      letter-spacing: 0.08em;
+      font-size: 1.05rem;
+      color: var(--seafoam, #4a7c7e);
+      letter-spacing: 0.10em;
       text-transform: uppercase;
-      font-weight: 900;
-      margin: 3rem 0 1.5rem;
+      font-weight: 700;
+      margin: 3rem 0 1.25rem;
     }
 
-    .publication-heading.first {
+    .section-heading.first {
       margin-top: 0;
     }
+
+
+    /* ====================================== */
+    /* PUBLICATION CARDS                      */
+    /* ====================================== */
+
+    .publication-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .publication-card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+      min-width: 0;
+      box-sizing: border-box;
+      border: 1px solid var(--rule, #d6dfdf);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(26, 46, 59, 0.035);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .publication-card:hover {
+      box-shadow: 0 5px 18px rgba(26, 46, 59, 0.08);
+    }
+
+
+    /* FEATURED SCIENCE ADVANCES PUBLICATION */
+
+    .publication-card.featured {
+      grid-column: 1 / -1;
+      background: #eef5f2;
+      border: 1px solid #bcd2cd;
+      border-left: 5px solid #4a7c7e;
+      padding: 1.5rem;
+    }
+
+
+    /* ====================================== */
+    /* CLICKABLE PUBLICATION SCREENSHOTS      */
+    /* ====================================== */
+
+    .publication-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid var(--rule, #d6dfdf);
+      border-radius: 5px;
+      background: #fff;
+      margin-bottom: 1.25rem;
+      box-sizing: border-box;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .publication-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0.4rem;
+      box-sizing: border-box;
+      transition: transform 0.25s ease;
+    }
+
+    .publication-image:hover {
+      border-color: var(--seafoam, #4a7c7e);
+      box-shadow: 0 3px 12px rgba(26, 46, 59, 0.12);
+    }
+
+    .publication-image:hover img {
+      transform: scale(1.025);
+    }
+
+    .publication-image:focus-visible {
+      outline: 2px solid #4a7c7e;
+      outline-offset: 4px;
+    }
+
+
+    /* ====================================== */
+    /* JOURNAL NAME                           */
+    /* ====================================== */
+
+    .publication-journal {
+      font-family: 'Source Code Pro', monospace;
+      color: var(--seafoam, #4a7c7e);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.5;
+      margin: 0 0 0.75rem;
+    }
+
+    .featured .publication-journal {
+      font-size: 0.85rem;
+    }
+
+
+    /* ====================================== */
+    /* ARTICLE TITLE                          */
+    /* ====================================== */
+
+    .publication-card h3 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      color: var(--deep-ocean, #1a2e3b);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      margin: 0 0 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    .publication-card.featured h3 {
+      font-size: 1.2rem;
+    }
+
+    .publication-card h3 a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .publication-card h3 a:hover {
+      color: var(--seafoam, #4a7c7e);
+    }
+
+
+    /* ====================================== */
+    /* AUTHOR NAMES AND PUBLICATION DETAILS   */
+    /* ====================================== */
+
+    .publication-authors {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      margin: 0 0 0.8rem;
+      color: var(--ink, #263e47);
+    }
+
+    .publication-authors strong {
+      color: var(--deep-ocean, #1a2e3b);
+      font-weight: 700;
+    }
+
+    .publication-detail {
+      color: var(--muted, #58636a);
+      font-size: 0.82rem;
+      margin: 0 0 0.8rem;
+    }
+
+
+    /* ====================================== */
+    /* PUBLICATION CARD FOOTER                */
+    /* ====================================== */
+
+    .publication-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--rule, #d6dfdf);
+      padding-top: 0.85rem;
+      margin-top: auto;
+    }
+
+    .publication-year {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 700;
+      color: var(--seafoam, #4a7c7e);
+      font-size: 0.83rem;
+    }
+
+    .card-link {
+      font-family: 'Source Code Pro', monospace;
+      color: var(--seafoam, #4a7c7e);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .card-link:hover {
+      color: var(--deep-ocean, #1a2e3b);
+      text-decoration: underline;
+    }
+
+    .card-link:focus-visible {
+      outline: 2px solid #4a7c7e;
+      outline-offset: 4px;
+    }
+
+
+    /* IN-PRESS STATUS BADGE */
+
+    .status {
+      display: inline-block;
+      border: 1px solid #afc9c5;
+      border-radius: 50px;
+      color: #285c5d;
+      background: #e2f0ec;
+      padding: 0.25rem 0.75rem;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+
+    /* ====================================== */
+    /* GOOGLE SCHOLAR AND ORCID               */
+    /* ====================================== */
+
+    .profiles {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .profiles a {
+      color: var(--seafoam);
+    }
+
+
+    /* ====================================== */
+    /* MOBILE RESPONSIVE LAYOUT               */
+    /* ====================================== */
+
+    @media (max-width: 700px) {
+
+      .publication-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .publication-card {
+        padding: 1.1rem;
+      }
+
+      .publication-card.featured {
+        padding: 1.25rem;
+      }
+
+      .publication-card.featured h3 {
+        font-size: 1.1rem;
+      }
+
+      .publication-image {
+        aspect-ratio: 16 / 10;
+      }
+
+    }
+
   </style>
 </head>
+
 
 <body>
 
 <header>
+
   <a class="site-wordmark" href="index.html">
+
     <span class="logo-mark">
+
       <svg xmlns="http://www.w3.org/2000/svg"
            viewBox="0 0 100 100"
-           width="28" height="28">
+           width="28"
+           height="28"
+           aria-hidden="true">
+
         <circle cx="50" cy="50" r="50" fill="#4a7c7e"/>
+
         <path d="M0,42 Q15,30 30,42 Q45,54 60,42 Q75,30 100,42 L100,100 L0,100 Z"
               fill="#1a2e3b"/>
+
         <rect x="8" y="55" width="84" height="7"
               fill="#6b4f3a" opacity="0.8"/>
+
         <rect x="8" y="67" width="84" height="5"
               fill="#8b7355" opacity="0.7"/>
+
         <rect x="8" y="77" width="84" height="7"
               fill="#6b4f3a" opacity="0.6"/>
+
       </svg>
+
     </span>
+
     <span class="wordmark-text">Trang Tran</span>
+
   </a>
 
   <nav>
+
     <a href="index.html">Home</a>
+
     <a href="projects.html">Projects</a>
-    <a href="publications.html" class="active">Publications</a>
+
+    <a href="publications.html"
+       class="active"
+       aria-current="page">Publications</a>
+
     <a href="teaching.html">Teaching</a>
+
     <a href="myself.html">About</a>
+
   </nav>
+
 </header>
+
 
 <main>
 
   <h1 class="page-title">Publications</h1>
   <hr class="section-rule">
 
-  <!-- ======================================== -->
-  <!-- PEER-REVIEWED PUBLICATIONS               -->
-  <!-- ======================================== -->
 
-  <h2 class="publication-heading first">
+  <!-- ====================================== -->
+  <!-- PEER-REVIEWED PUBLICATIONS             -->
+  <!-- ====================================== -->
+
+  <h2 class="section-heading first">
     Peer-Reviewed Publications
   </h2>
 
-  <div class="talk-list" style="margin-bottom:1rem;">
 
-    <!-- Science Advances — In press -->
-    <div class="talk-item">
-      <div class="talk-year"></div>
-      <div>
-        <div class="talk-title">
-          <span class="talk-badge oral">IN PRESS</span>
-          Precession dominates hydroclimate variability at the edge of the tropics
-        </div>
+  <div class="publication-grid">
 
-        <div class="talk-meta">
-          <strong>T.T. Tran</strong>, J.E. Tierney,
-          A.E. Holbourn, D.S. Battisti
-        </div>
 
-        <div class="talk-meta" style="font-style:italic;">
-          Science Advances
-        </div>
+    <!-- ==================================== -->
+    <!-- SCIENCE ADVANCES: FEATURED           -->
+    <!-- ==================================== -->
+
+    <article class="publication-card featured">
+
+      <div class="publication-journal">
+        Science Advances
       </div>
-    </div>
 
-    <!-- Paleoceanography and Paleoclimatology -->
-    <div class="talk-item">
-      <div class="talk-year">2026</div>
-      <div>
-        <div class="talk-title">
-          <a href="https://doi.org/10.1029/2025PA005276"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="talk-badge oral"
-             style="text-decoration:none;">DOI</a>
-          Biomarker constraints on Indo-Pacific Warm Pool temperature
-          during the Late Pleistocene: the role of orbital forcing
-        </div>
+      <h3>
+        Precession dominates hydroclimate variability
+        at the edge of the tropics
+      </h3>
 
-        <div class="talk-meta">
-          <strong>T.T. Tran</strong>, J.E. Tierney,
-          A.E. Holbourn, R. Rattanasriampaipong
-        </div>
+      <p class="publication-authors">
 
-        <div class="talk-meta" style="font-style:italic;">
-          Paleoceanography and Paleoclimatology
-        </div>
+        <strong>Trang T. Tran</strong>,
+        Jessica E. Tierney,
+        Ann E. Holbourn,
+        David S. Battisti
+
+      </p>
+
+      <div class="publication-footer">
+
+        <span class="status">IN PRESS</span>
+
       </div>
-    </div>
 
-    <!-- Quaternary Science Reviews -->
-    <div class="talk-item">
-      <div class="talk-year">2024</div>
-      <div>
-        <div class="talk-title">
-          <a href="https://doi.org/10.1016/j.quascirev.2024.108893"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="talk-badge oral"
-             style="text-decoration:none;">DOI</a>
-          Biomarker reconstructions of temperature and hydroclimate
-          variability in Vietnam during Marine Isotope Stage 3
-        </div>
+    </article>
 
-        <div class="talk-meta">
-          <strong>T.T. Tran</strong>, L.R. Stevens,
-          J.E. Tierney, T. Vu-Van
-        </div>
 
-        <div class="talk-meta" style="font-style:italic;">
-          Quaternary Science Reviews, 341, 108893
-        </div>
+    <!-- ==================================== -->
+    <!-- PALEOCEANOGRAPHY AND PALEOCLIMATOLOGY -->
+    <!-- ==================================== -->
+
+    <article class="publication-card">
+
+
+      <!-- Clickable publication screenshot -->
+
+      <a class="publication-image"
+         href="https://doi.org/10.1029/2025PA005276"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Read our Paleoceanography and Paleoclimatology paper">
+
+        <img src="Paleo2026.webp"
+             alt="Published article in Paleoceanography and Paleoclimatology by Trang Tran and co-authors"
+             loading="lazy">
+
+      </a>
+
+
+      <!-- Journal name -->
+
+      <div class="publication-journal">
+        Paleoceanography and Paleoclimatology
       </div>
-    </div>
+
+
+      <!-- Clickable paper title -->
+
+      <h3>
+
+        <a href="https://doi.org/10.1029/2025PA005276"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Biomarker Constraints on Indo-Pacific Warm Pool
+          Temperature During the Late Pleistocene:
+          The Role of Orbital Forcing
+
+        </a>
+
+      </h3>
+
+
+      <!-- Author names -->
+
+      <p class="publication-authors">
+
+        <strong>Trang T. Tran</strong>,
+        Jessica E. Tierney,
+        Ann Holbourn,
+        Ronnakrit Rattanasriampaipong
+
+      </p>
+
+
+      <!-- Publication year and DOI -->
+
+      <div class="publication-footer">
+
+        <span class="publication-year">2026</span>
+
+        <a class="card-link"
+           href="https://doi.org/10.1029/2025PA005276"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          OPEN DOI
+
+        </a>
+
+      </div>
+
+    </article>
+
+
+    <!-- ==================================== -->
+    <!-- QUATERNARY SCIENCE REVIEWS           -->
+    <!-- ==================================== -->
+
+    <article class="publication-card">
+
+
+      <!-- Clickable publication screenshot -->
+
+      <a class="publication-image"
+         href="https://doi.org/10.1016/j.quascirev.2024.108893"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Read our Quaternary Science Reviews paper">
+
+        <img src="QSR2024.webp"
+             alt="Published article in Quaternary Science Reviews by Trang Tran and co-authors"
+             loading="lazy">
+
+      </a>
+
+
+      <!-- Journal name -->
+
+      <div class="publication-journal">
+        Quaternary Science Reviews
+      </div>
+
+
+      <!-- Clickable paper title -->
+
+      <h3>
+
+        <a href="https://doi.org/10.1016/j.quascirev.2024.108893"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Biomarker reconstructions of temperature
+          and hydroclimate variability in Vietnam
+          during Marine Isotope Stage 3
+
+        </a>
+
+      </h3>
+
+
+      <!-- Author names -->
+
+      <p class="publication-authors">
+
+        <strong>Trang T. Tran</strong>,
+        Lora Stevens,
+        Jessica E. Tierney,
+        Tich Vu-Van
+
+      </p>
+
+      <p class="publication-detail">
+        Volume 341, 108893
+      </p>
+
+
+      <!-- Publication year and DOI -->
+
+      <div class="publication-footer">
+
+        <span class="publication-year">2024</span>
+
+        <a class="card-link"
+           href="https://doi.org/10.1016/j.quascirev.2024.108893"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          OPEN DOI
+
+        </a>
+
+      </div>
+
+    </article>
 
   </div>
 
-  <!-- Academic profiles -->
-  <p style="margin-top:2rem; font-size:0.88rem;
-            color:var(--muted); font-style:italic;">
+
+  <!-- ====================================== -->
+  <!-- ACADEMIC PROFILES                      -->
+  <!-- ====================================== -->
+
+  <p class="profiles">
+
     See also:
-    <a href="https://scholar.google.com/citations?hl=en&pli=1&user=mCYR0iYAAAAJ"
+
+    <a href="https://scholar.google.com/citations?hl=en&amp;pli=1&amp;user=mCYR0iYAAAAJ"
        target="_blank"
-       rel="noopener noreferrer"
-       style="color:var(--seafoam);">Google Scholar</a>
+       rel="noopener noreferrer">
+
+      Google Scholar
+
+    </a>
 
     &nbsp;·&nbsp;
 
     <a href="https://orcid.org/0000-0002-1700-2809"
        target="_blank"
-       rel="noopener noreferrer"
-       style="color:var(--seafoam);">ORCID</a>
+       rel="noopener noreferrer">
+
+      ORCID
+
+    </a>
+
   </p>
 
 
-  <!-- ======================================== -->
-  <!-- MANUSCRIPTS IN PREPARATION               -->
-  <!-- ======================================== -->
+  <!-- ====================================== -->
+  <!-- MANUSCRIPTS IN PREPARATION             -->
+  <!-- ====================================== -->
 
-  <h2 class="publication-heading">
+  <h2 class="section-heading">
     In Preparation
   </h2>
+
 
   <div class="talk-list" style="margin-bottom:1rem;">
 
     <div class="talk-item">
+
       <div class="talk-year"></div>
+
       <div>
+
         <div class="talk-title">
+
           <span class="talk-badge">IN PREP</span>
+
           Evolution of sea surface temperature, hydroclimate,
           and vegetation in the southern IPWP since the late Miocene
+
         </div>
 
         <div class="talk-meta">
@@ -186,180 +619,296 @@
         <div class="talk-meta" style="font-style:italic;">
           For submission to Geophysical Research Letters
         </div>
+
       </div>
+
     </div>
 
   </div>
 
 
-  <!-- ======================================== -->
-  <!-- SELECTED CONFERENCE PRESENTATIONS        -->
-  <!-- ======================================== -->
+  <!-- ====================================== -->
+  <!-- SELECTED CONFERENCE PRESENTATIONS      -->
+  <!-- ====================================== -->
 
-  <h2 class="publication-heading">
+  <h2 class="section-heading">
     Selected Conference Presentations
   </h2>
 
+
   <div class="talk-list">
 
-    <!-- AGU 2026 — Oral -->
+
+    <!-- AGU 2026: ORAL -->
+
     <div class="talk-item">
+
       <div class="talk-year">2026</div>
+
       <div>
+
         <div class="talk-title">
+
           <span class="talk-badge oral">Oral</span>
-          Precession dominates hydroclimate variability at the edge of the tropics
+
+          Precession dominates hydroclimate variability
+          at the edge of the tropics
+
         </div>
 
         <div class="talk-meta">
+
           American Geophysical Union
           &nbsp;·&nbsp; San Francisco, CA, USA
+
         </div>
+
       </div>
+
     </div>
 
-    <!-- AGU 2026 — Poster -->
+
+    <!-- AGU 2026: POSTER -->
+
     <div class="talk-item">
+
       <div class="talk-year">2026</div>
+
       <div>
+
         <div class="talk-title">
+
           <span class="talk-badge">Poster</span>
+
           Evolution of sea surface temperature, hydroclimate,
           and vegetation in the southern IPWP since the late Miocene
+
         </div>
 
         <div class="talk-meta">
+
           American Geophysical Union
           &nbsp;·&nbsp; San Francisco, CA, USA
+
         </div>
+
       </div>
+
     </div>
 
-    <!-- GeoDaze 2026 -->
+
+    <!-- GEODAZE 2026 -->
+
     <div class="talk-item">
+
       <div class="talk-year">2026</div>
+
       <div>
+
         <div class="talk-title">
+
           <span class="talk-badge oral">Oral</span>
-          Precession dominates hydroclimate variability at the edge of the tropics
+
+          Precession dominates hydroclimate variability
+          at the edge of the tropics
+
         </div>
 
         <div class="talk-meta">
+
           GeoDaze · University of Arizona Geosciences Symposium
           &nbsp;·&nbsp; Tucson, AZ, USA
+
         </div>
+
       </div>
+
     </div>
+
 
     <!-- AGU 2025 -->
+
     <div class="talk-item">
+
       <div class="talk-year">2025</div>
+
       <div>
+
         <div class="talk-title">
+
           <span class="talk-badge">Poster</span>
+
           Distinct orbital imprints on Indo-Pacific hydroclimate:
           evidence from leaf wax isotopes over the last 650,000 years
+
         </div>
 
         <div class="talk-meta">
+
           American Geophysical Union
           &nbsp;·&nbsp; New Orleans, LA, USA
+
         </div>
+
       </div>
+
     </div>
+
 
     <!-- AGU 2024 -->
+
     <div class="talk-item">
+
       <div class="talk-year">2024</div>
+
       <div>
+
         <div class="talk-title">
+
           <span class="talk-badge">Poster</span>
+
           Biomarker reconstructions of Indo-Pacific Warm Pool
           climate variability over the last 600,000 years
+
         </div>
 
         <div class="talk-meta">
+
           American Geophysical Union
           &nbsp;·&nbsp; Washington, D.C., USA
+
         </div>
+
       </div>
+
     </div>
+
 
     <!-- AGU 2023 -->
+
     <div class="talk-item">
+
       <div class="talk-year">2023</div>
+
       <div>
+
         <div class="talk-title">
+
           <span class="talk-badge">Poster</span>
+
           Precipitation and temperature variability in Vietnam
           during MIS 3 from terrestrial biomarkers
+
         </div>
 
         <div class="talk-meta">
+
           American Geophysical Union
           &nbsp;·&nbsp; San Francisco, CA, USA
+
         </div>
+
       </div>
+
     </div>
+
 
     <!-- EGU 2023 -->
+
     <div class="talk-item">
+
       <div class="talk-year">2023</div>
+
       <div>
+
         <div class="talk-title">
+
           <span class="talk-badge">Poster</span>
+
           Precipitation and temperature variability in Vietnam
           during Marine Isotope Stage 3 from terrestrial biomarkers
+
         </div>
 
         <div class="talk-meta">
+
           European Geosciences Union
           &nbsp;·&nbsp; Vienna, Austria
+
         </div>
+
       </div>
+
     </div>
+
 
     <!-- EGU 2017 -->
+
     <div class="talk-item">
+
       <div class="talk-year">2017</div>
+
       <div>
+
         <div class="talk-title">
+
           <span class="talk-badge">Poster</span>
+
           Catastrophic floods and tropical storms over the last
           120 years on the Dak Bla River, Central Vietnam
+
         </div>
 
         <div class="talk-meta">
+
           European Geosciences Union
           &nbsp;·&nbsp; Vienna, Austria
+
         </div>
+
       </div>
+
     </div>
 
+
     <!-- PACLIM 2015 -->
+
     <div class="talk-item">
+
       <div class="talk-year">2015</div>
+
       <div>
+
         <div class="talk-title">
+
           <span class="talk-badge">Poster</span>
-          A multi-proxy record of paleoflood events imprinted on
-          oxbow lake sedimentary sequences of the Dak Bla River,
+
+          A multi-proxy record of paleoflood events imprinted
+          on oxbow lake sedimentary sequences of the Dak Bla River,
           Kontum, Vietnam
+
         </div>
 
         <div class="talk-meta">
+
           27th PACLIM Workshop
           &nbsp;·&nbsp; Asilomar, Pacific Grove, CA, USA
+
         </div>
+
       </div>
+
     </div>
 
   </div>
 
 </main>
 
+
 <footer>
+
   &copy; 2026 Trang Tran &nbsp;·&nbsp; University of Arizona
+
 </footer>
 
 </body>
