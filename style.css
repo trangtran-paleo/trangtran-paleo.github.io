@@ -985,4 +985,196 @@ body footer {
     font-size: 0.85rem;
   }
 
+  /* ============================================ */
+/* WIDER LAYOUT AND LARGER TYPOGRAPHY            */
+/* ============================================ */
+
+@media (min-width: 721px) {
+
+  /* Expand content area */
+
+  body main {
+    width: 85%;
+    max-width: 1440px;
+    padding: 3.5rem 2rem 5rem;
+  }
+
+
+  /* Larger page title */
+
+  body .page-title {
+    font-size: clamp(3rem, 4vw, 4.25rem);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+
+
+  /* Larger research subtitle */
+
+  body .page-subtitle {
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+
+  /* Wider profile layout */
+
+  body .profile-layout {
+    grid-template-columns: minmax(240px, 350px) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+
+  /* Larger profile photo */
+
+  body .profile-photo {
+    width: 350px;
+    height: auto;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+
+  /* Research introduction */
+
+  body .profile-right p {
+    font-size: 1.25rem;
+    line-height: 1.8;
+  }
+
+
+  /* Social and academic icons */
+
+  body .profile-icons {
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+  }
+
+  body .profile-icons a {
+    font-size: 2.4rem;
+  }
+
+
+  /* Education heading */
+
+  body .education-block h2 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+  }
+
+
+  /* Education entries */
+
+  body .education-block ul li,
+  body .education-block ul li a {
+    font-size: 1.125rem;
+    font-style: normal;
+    line-height: 1.7;
+  }
+
+  body .education-block ul li {
+    padding: 0.85rem 0;
+  }
+
+
+  /* Research page introduction */
+
+  body .research-intro {
+    max-width: 1150px;
+    font-size: 1.2rem;
+    line-height: 1.8;
+  }
+
+
+  /* Research and publication section headings */
+
+  body .section-heading,
+  body .highlights-title {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+
+  /* Research card typography */
+
+  body .research-card h2,
+  body .latest-paper h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  body .research-card p,
+  body .latest-paper p {
+    font-size: 1.1rem;
+    line-height: 1.75;
+  }
+
+
+  /* Publication card typography */
+
+  body .publication-card {
+    padding: 1.5rem;
+  }
+
+  body .publication-card h3 {
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+
+  body .publication-card.featured h3 {
+    font-size: 1.5rem;
+  }
+
+  body .publication-journal {
+    font-size: 0.9rem;
+  }
+
+  body .publication-authors {
+    font-size: 1rem;
+  }
+
+  body .publication-year,
+  body .card-link {
+    font-size: 0.9rem;
+  }
+
+}
+
+
+/* ============================================ */
+/* SMALLER LAPTOP SCREENS                       */
+/* ============================================ */
+
+@media (min-width: 721px) and (max-width: 1100px) {
+
+  body main {
+    width: 95%;
+  }
+
+  body .profile-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  body .profile-photo {
+    width: 260px;
+  }
+
+  body .profile-right p {
+    font-size: 1.05rem;
+  }
+
+  body .education-block ul li,
+  body .education-block ul li a {
+    font-size: 1rem;
+  }
+
+}
+
 }
