@@ -1,15 +1,16 @@
-/* ============================================ */
-/* TRANG TRAN · ACADEMIC WEBSITE                */
-/* ============================================ */
+/* ================================================== */
+/* TRANG TRAN · ACADEMIC WEBSITE                     */
+/* ================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 
-/* ============================================ */
-/* COLORS AND TYPOGRAPHY                        */
-/* ============================================ */
+/* ================================================== */
+/* COLOR PALETTE AND TYPOGRAPHY                        */
+/* ================================================== */
 
 :root {
+
   --font-main: 'Inter', Arial, Helvetica, sans-serif;
 
   --cream:      #ffffff;
@@ -26,12 +27,13 @@
 
   --ink:        #263238;
   --muted:      #606b73;
+
 }
 
 
-/* ============================================ */
-/* GLOBAL RESET                                 */
-/* ============================================ */
+/* ================================================== */
+/* GLOBAL RESET                                       */
+/* ================================================== */
 
 *,
 *::before,
@@ -49,23 +51,39 @@ body {
   font-family: var(--font-main);
   background: var(--cream);
   color: var(--ink);
-  font-size: 16px;
+
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.75;
+
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
+img {
+  max-width: 100%;
+}
 
-/* ============================================ */
-/* HEADER                                       */
-/* ============================================ */
+a {
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--seafoam);
+  outline-offset: 4px;
+}
+
+
+/* ================================================== */
+/* HEADER                                             */
+/* ================================================== */
 
 header {
   position: sticky;
   top: 0;
   z-index: 100;
+
   background: #ffffff;
   border-bottom: 1px solid var(--rule);
 
@@ -73,10 +91,13 @@ header {
   align-items: center;
   justify-content: space-between;
 
+  height: 68px;
   padding: 0 4rem;
-  height: 64px;
   gap: 2rem;
 }
+
+
+/* WEBSITE WORDMARK */
 
 .site-wordmark {
   display: flex;
@@ -94,9 +115,9 @@ header {
   line-height: 1;
 }
 
-.wordmark-text {
+body .wordmark-text {
   font-family: var(--font-main);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-weight: 700;
   font-style: normal;
   color: var(--deep-ocean);
@@ -104,9 +125,9 @@ header {
 }
 
 
-/* ============================================ */
-/* NAVIGATION                                   */
-/* ============================================ */
+/* ================================================== */
+/* NAVIGATION                                         */
+/* ================================================== */
 
 nav {
   display: flex;
@@ -115,9 +136,9 @@ nav {
   min-width: 0;
 }
 
-nav a {
+body nav a {
   font-family: var(--font-main);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
 
   color: var(--deep-ocean);
@@ -126,13 +147,14 @@ nav a {
   letter-spacing: 0.035em;
   white-space: nowrap;
 
-  padding: 0 1.1rem;
-  height: 64px;
+  padding: 0 1.25rem;
+  height: 68px;
 
   display: flex;
   align-items: center;
 
   border-bottom: 3px solid transparent;
+
   transition: color 0.2s, border-color 0.2s;
 }
 
@@ -146,53 +168,73 @@ nav a.active {
 }
 
 
-/* ============================================ */
-/* MAIN CONTENT                                 */
-/* ============================================ */
+/* ================================================== */
+/* MAIN CONTENT — 75% OF DESKTOP SCREEN WIDTH         */
+/* ================================================== */
 
-main {
+body main {
   flex: 1;
-  max-width: 1100px;
+
+  width: 75%;
+  max-width: 1500px;
+
   margin: 0 auto;
-  padding: 3.5rem 2rem 5rem;
-  width: 100%;
+  padding: 3.5rem 1rem 5rem;
 }
 
 
-/* ============================================ */
-/* PAGE TITLE AND SUBTITLE                      */
-/* ============================================ */
+/* ================================================== */
+/* PAGE TITLES                                        */
+/* ================================================== */
 
-.page-title {
+body .page-title {
   font-family: var(--font-main);
-  font-size: clamp(2.4rem, 4.5vw, 3.5rem);
+
+  font-size: clamp(3rem, 4vw, 3.75rem);
   font-weight: 750;
+
   line-height: 1.15;
   letter-spacing: -0.045em;
+
   color: var(--deep-ocean);
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
 
   animation: fadeUp 0.4s ease both;
 }
 
-.page-title strong {
+body .page-title strong {
   font-weight: inherit;
 }
 
-.page-subtitle {
+
+/* LARGER HOMEPAGE NAME */
+
+body main:has(.profile-layout) .page-title {
+  font-size: clamp(3rem, 4.5vw, 4.25rem);
+}
+
+
+/* PAGE SUBTITLE */
+
+body .page-subtitle {
   font-family: var(--font-main);
-  font-size: 1.05rem;
+  font-size: 1.3rem;
   font-weight: 600;
+
   font-style: normal;
-  color: var(--seafoam);
   letter-spacing: 0;
   line-height: 1.6;
-  margin-bottom: 1.75rem;
+
+  color: var(--seafoam);
+  margin-bottom: 2rem;
 
   animation: fadeUp 0.4s 0.05s ease both;
 }
 
-.section-rule {
+
+/* SECTION DIVIDER */
+
+body .section-rule {
   border: none;
   border-top: 1px solid var(--rule);
   margin-bottom: 2rem;
@@ -201,14 +243,16 @@ main {
 }
 
 
-/* ============================================ */
-/* GENERAL HEADINGS AND PARAGRAPHS              */
-/* ============================================ */
+/* ================================================== */
+/* GENERAL PARAGRAPHS AND HEADINGS                    */
+/* ================================================== */
 
-p {
-  font-size: 1rem;
-  line-height: 1.8;
+body p {
+  font-family: var(--font-main);
+  font-size: 1.125rem;
   font-weight: 400;
+  line-height: 1.8;
+
   margin-bottom: 1.2rem;
 
   animation: fadeUp 0.4s 0.1s ease both;
@@ -220,11 +264,13 @@ p:last-child {
 
 h2 {
   font-family: var(--font-main);
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   font-weight: 700;
+
   color: var(--deep-ocean);
-  letter-spacing: -0.025em;
   line-height: 1.4;
+  letter-spacing: -0.025em;
+
   margin: 2.25rem 0 0.75rem;
 
   animation: fadeUp 0.4s 0.1s ease both;
@@ -232,51 +278,249 @@ h2 {
 
 h3 {
   font-family: var(--font-main);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-weight: 600;
+
   color: var(--deep-ocean);
   line-height: 1.45;
 }
 
 
-/* ============================================ */
-/* SECTION LABELS                               */
-/* ============================================ */
+/* ================================================== */
+/* SECTION HEADINGS                                   */
+/* ================================================== */
 
-.section-heading,
-.highlights-title {
+body .section-heading,
+body .highlights-title {
   font-family: var(--font-main);
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 700;
+
   color: var(--seafoam);
+
   text-transform: uppercase;
   letter-spacing: 0.08em;
   line-height: 1.5;
 }
 
 
-/* ============================================ */
-/* LINKS                                        */
-/* ============================================ */
+/* ================================================== */
+/* HOMEPAGE PROFILE LAYOUT                            */
+/* ================================================== */
 
-a {
-  text-underline-offset: 3px;
+body .profile-layout {
+  display: grid;
+
+  grid-template-columns: minmax(240px, 350px) minmax(0, 1fr);
+
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+
+  margin-top: 2rem;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--seafoam);
-  outline-offset: 4px;
+body .profile-left {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
 }
 
 
-/* ============================================ */
-/* ABOUT PAGE LAYOUT                            */
-/* ============================================ */
+/* PROFILE PHOTO */
+
+body .profile-photo {
+  display: block;
+
+  width: 350px;
+  height: auto;
+  max-width: 100%;
+
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+
+  border-radius: 50%;
+  border: 3px solid var(--rule);
+
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+
+/* PROFILE NAME AND ROLE */
+
+body .profile-name {
+  font-family: var(--font-main);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--deep-ocean);
+  margin: 0;
+}
+
+body .profile-role {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-style: normal;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+
+/* ================================================== */
+/* SOCIAL AND ACADEMIC LINKS                          */
+/* ================================================== */
+
+body .profile-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+  gap: 1.25rem;
+
+  margin-top: 0.75rem;
+}
+
+body .profile-icons a {
+  color: var(--muted);
+  font-size: 2.4rem;
+  text-decoration: none;
+
+  transition: color 0.2s, transform 0.2s;
+}
+
+body .profile-icons a:hover {
+  color: var(--seafoam);
+  transform: translateY(-2px);
+}
+
+
+/* ================================================== */
+/* HOMEPAGE BIOGRAPHY                                 */
+/* ================================================== */
+
+body .profile-right {
+  min-width: 0;
+}
+
+body .profile-right p {
+  font-family: var(--font-main);
+  font-size: 1.25rem;
+  font-weight: 400;
+
+  color: var(--ink);
+
+  line-height: 1.8;
+  letter-spacing: 0;
+
+  margin-bottom: 1.25rem;
+}
+
+body .profile-right blockquote {
+  color: var(--muted);
+  border-left: 3px solid var(--seafoam);
+
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.pub-note {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+
+/* ================================================== */
+/* EDUCATION SECTION                                  */
+/* ================================================== */
+
+body .education-block {
+  margin-top: 2rem;
+  border-top: 1px solid var(--rule);
+
+  padding-top: 1.5rem;
+}
+
+body .education-block h2 {
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  color: var(--seafoam);
+
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+
+  margin: 0 0 1rem;
+}
+
+body .education-block ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+body .education-block ul li {
+  padding: 0.85rem 0;
+
+  border-bottom: 1px solid var(--rule);
+
+  font-family: var(--font-main);
+  font-size: 1.125rem;
+  font-weight: 400;
+  font-style: normal;
+
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+body .education-block ul li:last-child {
+  border-bottom: none;
+}
+
+body .education-block ul li a {
+  font-family: var(--font-main);
+  font-size: 1.125rem;
+  font-weight: 400;
+  font-style: normal;
+
+  color: var(--ink);
+  text-decoration: none;
+
+  transition: color 0.2s;
+}
+
+body .education-block ul li a:hover {
+  color: var(--seafoam);
+}
+
+body .degree {
+  font-weight: 600;
+  color: var(--deep-ocean);
+}
+
+body .institution {
+  color: var(--muted);
+}
+
+
+/* ================================================== */
+/* ABOUT PAGE                                         */
+/* ================================================== */
 
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
+
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: 3rem;
+
   align-items: start;
 
   animation: fadeUp 0.4s 0.1s ease both;
@@ -284,20 +528,25 @@ a:focus-visible {
 
 .sidebar-block {
   background: var(--parchment);
+
   border: 1px solid var(--rule);
   border-left: 4px solid var(--seafoam);
-  border-radius: 6px;
+  border-radius: 8px;
+
   padding: 1.5rem;
 }
 
 .sidebar-block h3 {
   font-family: var(--font-main);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 700;
+
   color: var(--seafoam);
-  letter-spacing: 0.075em;
+
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.5;
+
   margin-bottom: 0.75rem;
   margin-top: 1.25rem;
 }
@@ -308,15 +557,16 @@ a:focus-visible {
 
 .sidebar-block ul {
   list-style: none;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
 .sidebar-block ul li {
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--chalk);
+
   font-style: normal;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .sidebar-block ul li:last-child {
@@ -328,19 +578,24 @@ a:focus-visible {
 
 .contact-links {
   margin-top: 1.2rem;
+
   display: flex;
   flex-direction: column;
+
   gap: 0.6rem;
 }
 
 .contact-links a {
   font-family: var(--font-main);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 600;
+
   color: var(--seafoam);
   text-decoration: none;
   letter-spacing: 0;
+
   overflow-wrap: anywhere;
+
   transition: color 0.2s;
 }
 
@@ -350,9 +605,9 @@ a:focus-visible {
 }
 
 
-/* ============================================ */
-/* PROJECT CARDS                                */
-/* ============================================ */
+/* ================================================== */
+/* OLD PROJECT LIST LAYOUT                            */
+/* ================================================== */
 
 .project-list {
   display: flex;
@@ -382,12 +637,15 @@ a:focus-visible {
 
 .project-tag {
   font-family: var(--font-main);
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 700;
+
   color: var(--seafoam);
+
   letter-spacing: 0.07em;
   text-transform: uppercase;
   line-height: 1.5;
+
   margin-bottom: 0.5rem;
 }
 
@@ -397,70 +655,190 @@ a:focus-visible {
 
 .project-body h2 {
   font-family: var(--font-main);
-  font-size: 1.25rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  color: var(--deep-ocean);
   font-style: normal;
+
+  color: var(--deep-ocean);
   line-height: 1.4;
+
   margin: 0 0 0.6rem;
 }
 
 .project-body p {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   color: var(--muted);
   line-height: 1.75;
+
   margin: 0;
   animation: none;
 }
 
 
-/* ============================================ */
-/* NEW RESEARCH HIGHLIGHT CARDS                 */
-/* ============================================ */
+/* ================================================== */
+/* RESEARCH PAGE INTRODUCTION                         */
+/* ================================================== */
 
-.research-card h2,
-.latest-paper h2,
-.paper-text h2 {
-  font-family: var(--font-main) !important;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.4;
+body .research-intro {
+  max-width: 1150px;
+
+  font-family: var(--font-main);
+  font-size: 1.2rem;
+  color: var(--ink);
+  line-height: 1.8;
+
+  margin-bottom: 2.5rem;
 }
 
-.research-card p,
-.latest-paper p,
-.paper-text p {
+body .research-intro p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+
+/* ================================================== */
+/* RESEARCH HIGHLIGHT CARDS                           */
+/* ================================================== */
+
+body .research-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+body .research-card {
+  display: grid;
+
+  grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
+  gap: 2rem;
+
+  align-items: center;
+
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #fff;
+
+  padding: 1.5rem;
+  box-shadow: 0 3px 12px rgba(26, 46, 59, 0.035);
+}
+
+body .research-card h2,
+body .latest-paper h2,
+body .paper-text h2 {
   font-family: var(--font-main);
-  font-size: 0.95rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  color: var(--deep-ocean);
+
+  margin: 0 0 0.75rem;
+}
+
+body .research-card p,
+body .latest-paper p,
+body .paper-text p {
+  font-family: var(--font-main);
+  font-size: 1.1rem;
   line-height: 1.75;
 }
 
-.card-label {
-  font-family: var(--font-main) !important;
-  font-size: 0.76rem;
+
+/* RESEARCH FIGURES */
+
+body .research-figure {
+  margin: 0;
+}
+
+body .research-figure img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+
+  object-fit: contain;
+
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fff;
+}
+
+
+/* CARD LABELS */
+
+body .card-label {
+  font-family: var(--font-main);
+  font-size: 0.88rem;
   font-weight: 700;
-  letter-spacing: 0.055em;
+
   color: var(--seafoam);
+
+  letter-spacing: 0.055em;
   text-transform: uppercase;
+  line-height: 1.5;
 }
 
-.paper-citation {
-  font-family: var(--font-main) !important;
-  font-size: 0.85rem;
+body .research-card .paper-title {
+  font-size: 0.88rem;
+  color: var(--muted);
   line-height: 1.6;
+  margin-top: 0.75rem;
 }
 
-.paper-figure figcaption {
-  font-family: var(--font-main) !important;
-  font-size: 0.75rem;
+
+/* EARLIER PUBLICATION LAYOUT SUPPORT */
+
+body .paper-citation {
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+body .paper-figure figcaption {
+  font-family: var(--font-main);
+  font-size: 0.8rem;
   color: var(--muted);
 }
 
 
-/* ============================================ */
-/* PUBLICATION LIST                             */
-/* ============================================ */
+/* ================================================== */
+/* LATEST RESEARCH UPDATE                             */
+/* ================================================== */
+
+body .latest-paper {
+  background: #eef5f2;
+
+  border: 1px solid #bcd2cd;
+  border-left: 5px solid var(--seafoam);
+  border-radius: 10px;
+
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+body .latest-paper h2 {
+  font-size: 1.5rem;
+}
+
+body .latest-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+body .latest-meta .journal {
+  font-size: 1rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--deep-ocean);
+}
+
+
+/* ================================================== */
+/* TRADITIONAL PUBLICATION LIST                       */
+/* ================================================== */
 
 .pub-list {
   display: flex;
@@ -485,27 +863,31 @@ a:focus-visible {
 
 .pub-year {
   font-family: var(--font-main);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--seafoam);
+
   padding-top: 0.25rem;
   letter-spacing: 0.025em;
 }
 
 .pub-title {
   font-family: var(--font-main);
-  font-size: 1rem;
+  font-size: 1.15rem;
   font-weight: 700;
   font-style: normal;
+
   color: var(--deep-ocean);
-  margin-bottom: 0.4rem;
   line-height: 1.5;
+
+  margin-bottom: 0.4rem;
 }
 
 .pub-authors {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--ink);
-  line-height: 1.6;
+  line-height: 1.65;
+
   margin-bottom: 0.25rem;
 }
 
@@ -515,13 +897,14 @@ a:focus-visible {
 }
 
 .pub-journal {
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   color: var(--muted);
   font-style: italic;
 }
 
 .pub-links {
   margin-top: 0.6rem;
+
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
@@ -529,8 +912,9 @@ a:focus-visible {
 
 .pub-links a {
   font-family: var(--font-main);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
+
   color: var(--deep-ocean);
   text-decoration: none;
   text-transform: uppercase;
@@ -538,8 +922,8 @@ a:focus-visible {
 
   border: 1px solid var(--rule);
   border-radius: 4px;
-  padding: 0.2rem 0.65rem;
 
+  padding: 0.2rem 0.65rem;
   transition: background 0.2s, color 0.2s;
 }
 
@@ -550,68 +934,277 @@ a:focus-visible {
 }
 
 
-/* ============================================ */
-/* NEW PUBLICATION CARDS                        */
-/* ============================================ */
+/* ================================================== */
+/* PUBLICATION CARD GRID                              */
+/* ================================================== */
 
-.publication-card h3 {
-  font-family: var(--font-main) !important;
-  font-size: 1.1rem;
+body .publication-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+
+  margin-bottom: 1.5rem;
+}
+
+body .publication-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  padding: 1.5rem;
+
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #fff;
+
+  box-shadow: 0 3px 12px rgba(26, 46, 59, 0.035);
+
+  transition: box-shadow 0.25s ease;
+}
+
+body .publication-card:hover {
+  box-shadow: 0 5px 18px rgba(26, 46, 59, 0.08);
+}
+
+
+/* FEATURED SCIENCE ADVANCES PAPER */
+
+body .publication-card.featured {
+  grid-column: 1 / -1;
+
+  background: #eef5f2;
+
+  border: 1px solid #bcd2cd;
+  border-left: 5px solid var(--seafoam);
+
+  padding: 1.75rem 2rem;
+}
+
+
+/* ================================================== */
+/* CLICKABLE PUBLICATION SCREENSHOTS                  */
+/* ================================================== */
+
+body .publication-image {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 16 / 10;
+
+  overflow: hidden;
+
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fff;
+
+  margin-bottom: 1.25rem;
+
+  box-sizing: border-box;
+
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+body .publication-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  padding: 0.5rem;
+  box-sizing: border-box;
+
+  transition: transform 0.25s ease;
+}
+
+body .publication-image:hover {
+  border-color: var(--seafoam);
+  box-shadow: 0 3px 12px rgba(26, 46, 59, 0.12);
+}
+
+body .publication-image:hover img {
+  transform: scale(1.025);
+}
+
+
+/* ================================================== */
+/* PUBLICATION JOURNAL NAMES                          */
+/* ================================================== */
+
+body .publication-journal {
+  font-family: var(--font-main);
+  font-size: 0.9rem;
   font-weight: 700;
+
+  color: var(--seafoam);
+
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  line-height: 1.5;
+
+  margin: 0 0 0.85rem;
+}
+
+body .featured .publication-journal {
+  font-size: 0.95rem;
+}
+
+
+/* ================================================== */
+/* PUBLICATION TITLES                                 */
+/* ================================================== */
+
+body .publication-card h3 {
+  font-family: var(--font-main);
+  font-size: 1.25rem;
+  font-weight: 700;
+
+  color: var(--deep-ocean);
+
   line-height: 1.45;
   letter-spacing: -0.025em;
+
+  margin: 0 0 0.85rem;
+  overflow-wrap: anywhere;
 }
 
-.publication-card.featured h3 {
-  font-size: 1.3rem;
+body .publication-card.featured h3 {
+  font-size: 1.5rem;
   font-weight: 700;
 }
 
-.publication-journal {
-  font-family: var(--font-main) !important;
-  font-size: 0.8rem;
-  font-weight: 700;
+body .publication-card h3 a {
+  color: inherit;
+  text-decoration: none;
+
+  transition: color 0.2s;
+}
+
+body .publication-card h3 a:hover {
   color: var(--seafoam);
-  letter-spacing: 0.05em;
-  line-height: 1.5;
 }
 
-.publication-authors {
+
+/* ================================================== */
+/* PUBLICATION AUTHORS AND DETAILS                    */
+/* ================================================== */
+
+body .publication-authors {
   font-family: var(--font-main);
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 400;
+
+  color: var(--ink);
   line-height: 1.65;
+
+  margin: 0 0 0.85rem;
 }
 
-.publication-authors strong {
+body .publication-authors strong {
+  color: var(--deep-ocean);
   font-weight: 700;
 }
 
-.publication-detail {
+body .publication-detail {
   font-family: var(--font-main);
+  font-size: 0.9rem;
   color: var(--muted);
-  font-size: 0.85rem;
+
+  margin: 0 0 0.85rem;
 }
 
-.publication-year,
-.card-link {
-  font-family: var(--font-main) !important;
-  font-size: 0.8rem;
+
+/* ================================================== */
+/* PUBLICATION CARD FOOTER                            */
+/* ================================================== */
+
+body .publication-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 1rem;
+
+  border-top: 1px solid var(--rule);
+
+  padding-top: 0.85rem;
+  margin-top: auto;
+}
+
+body .publication-year {
+  font-family: var(--font-main);
+  font-size: 0.9rem;
   font-weight: 600;
+  color: var(--seafoam);
+}
+
+
+/* DOI AND ARTICLE LINKS */
+
+body .card-link {
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  color: var(--seafoam);
+  text-decoration: none;
   letter-spacing: 0.025em;
+
+  transition: color 0.2s;
 }
 
-.status {
-  font-family: var(--font-main) !important;
-  font-size: 0.72rem;
-  font-weight: 600;
+body .card-link:hover {
+  color: var(--deep-ocean);
+  text-decoration: underline;
+}
+
+
+/* ================================================== */
+/* PUBLICATION STATUS                                 */
+/* ================================================== */
+
+body .status {
+  display: inline-block;
+
+  border: 1px solid #afc9c5;
+  border-radius: 50px;
+
+  color: #285c5d;
+  background: #e2f0ec;
+
+  padding: 0.25rem 0.85rem;
+
+  font-family: var(--font-main);
+  font-size: 0.78rem;
+  font-weight: 700;
   letter-spacing: 0.04em;
+
+  white-space: nowrap;
 }
 
 
-/* ============================================ */
-/* CONFERENCE PRESENTATIONS                     */
-/* ============================================ */
+/* ACADEMIC PROFILE LINKS */
+
+body .profiles {
+  font-size: 0.95rem;
+  font-style: normal;
+  color: var(--muted);
+
+  margin: 1.5rem 0 2rem;
+}
+
+body .profiles a {
+  color: var(--seafoam);
+  font-weight: 500;
+}
+
+
+/* ================================================== */
+/* CONFERENCE PRESENTATIONS                           */
+/* ================================================== */
 
 .talk-list {
   display: flex;
@@ -621,11 +1214,12 @@ a:focus-visible {
 }
 
 .talk-item {
-  padding: 1.35rem 0;
+  padding: 1.4rem 0;
   border-bottom: 1px solid var(--rule);
 
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+
+  grid-template-columns: 64px minmax(0, 1fr);
   gap: 1.5rem;
 }
 
@@ -635,34 +1229,42 @@ a:focus-visible {
 
 .talk-year {
   font-family: var(--font-main);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--seafoam);
+
   padding-top: 0.2rem;
 }
 
 .talk-title {
   font-family: var(--font-main);
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 600;
   font-style: normal;
+
   color: var(--deep-ocean);
   line-height: 1.5;
-  margin-bottom: 0.35rem;
+
+  margin-bottom: 0.4rem;
 }
 
 .talk-meta {
-  font-size: 0.88rem;
+  font-family: var(--font-main);
+  font-size: 1rem;
   color: var(--muted);
   line-height: 1.65;
 }
 
+
+/* ORAL AND POSTER BADGES */
+
 .talk-badge {
   display: inline-block;
-  font-family: var(--font-main);
 
-  font-size: 0.65rem;
+  font-family: var(--font-main);
+  font-size: 0.7rem;
   font-weight: 600;
+
   letter-spacing: 0.04em;
   text-transform: uppercase;
 
@@ -674,6 +1276,7 @@ a:focus-visible {
 
   color: var(--muted);
   background: #f7f9f9;
+
   vertical-align: middle;
 }
 
@@ -684,9 +1287,9 @@ a:focus-visible {
 }
 
 
-/* ============================================ */
-/* TEACHING PAGE                                */
-/* ============================================ */
+/* ================================================== */
+/* TEACHING PAGE                                      */
+/* ================================================== */
 
 .teaching-list {
   display: flex;
@@ -700,7 +1303,7 @@ a:focus-visible {
   border-bottom: 1px solid var(--rule);
 
   display: grid;
-  grid-template-columns: 130px minmax(0, 1fr);
+  grid-template-columns: 150px minmax(0, 1fr);
   gap: 2rem;
 }
 
@@ -710,9 +1313,10 @@ a:focus-visible {
 
 .teaching-meta {
   font-family: var(--font-main);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--seafoam);
+
   line-height: 1.7;
   letter-spacing: 0;
 }
@@ -721,62 +1325,47 @@ a:focus-visible {
   display: inline-block;
 
   font-family: var(--font-main);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
+
   letter-spacing: 0.05em;
   text-transform: uppercase;
 
-  padding: 0.15rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   margin-bottom: 0.5rem;
 
+  color: var(--seafoam);
   background: var(--parchment);
+
   border: 1px solid rgba(74, 124, 126, 0.3);
   border-radius: 4px;
-  color: var(--seafoam);
 }
 
 .teaching-body h3 {
   font-family: var(--font-main);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--deep-ocean);
+
   line-height: 1.5;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .teaching-body p {
-  font-size: 0.92rem;
+  font-size: 1rem;
   line-height: 1.75;
   color: var(--muted);
+
   font-style: normal;
   margin: 0;
+
   animation: none;
 }
 
 
-/* ============================================ */
-/* HOMEPAGE EDUCATION                           */
-/* ============================================ */
-
-.education-block h2 {
-  font-family: var(--font-main) !important;
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.075em;
-  color: var(--seafoam);
-}
-
-.education-block ul li,
-.education-block ul li a {
-  font-family: var(--font-main);
-  font-style: normal;
-  line-height: 1.65;
-}
-
-
-/* ============================================ */
-/* PERSONAL PAGE                                */
-/* ============================================ */
+/* ================================================== */
+/* PERSONAL PAGE                                      */
+/* ================================================== */
 
 .flag {
   font-size: 1.4rem;
@@ -784,18 +1373,19 @@ a:focus-visible {
 }
 
 
-/* ============================================ */
-/* FOOTER                                       */
-/* ============================================ */
+/* ================================================== */
+/* FOOTER                                             */
+/* ================================================== */
 
-footer {
+body footer {
   background: var(--deep-ocean);
   color: var(--chalk);
+
   text-align: center;
   padding: 1.5rem 2rem;
 
   font-family: var(--font-main);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 400;
   font-style: normal;
   letter-spacing: 0.025em;
@@ -813,14 +1403,14 @@ footer a:hover {
 }
 
 
-/* ============================================ */
-/* CONSISTENT FONT OVERRIDES                    */
-/* ============================================ */
+/* ================================================== */
+/* CONSISTENT TYPOGRAPHY ACROSS ALL HTML PAGES         */
+/* ================================================== */
 
 /*
-   These rules ensure that older page-specific
-   styles do not restore serif or monospace fonts.
-   Icon fonts are intentionally excluded.
+   Override older font declarations in individual
+   HTML files. Font Awesome and Academicons are
+   intentionally excluded.
 */
 
 body h1,
@@ -853,14 +1443,26 @@ body .status,
 body .paper-citation,
 body .paper-figure figcaption,
 body .education-block h2,
+body .education-block li,
+body .education-block li a,
 body footer {
+
   font-family: var(--font-main) !important;
+
 }
 
 
-/* ============================================ */
-/* ANIMATIONS                                   */
-/* ============================================ */
+/* Remove older italic education formatting */
+
+body .education-block li,
+body .education-block li a {
+  font-style: normal !important;
+}
+
+
+/* ================================================== */
+/* ANIMATIONS                                         */
+/* ================================================== */
 
 @keyframes fadeUp {
 
@@ -877,7 +1479,7 @@ body footer {
 }
 
 
-/* Respect reduced-motion preferences */
+/* REDUCED MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -895,33 +1497,73 @@ body footer {
 }
 
 
-/* ============================================ */
-/* RESPONSIVE DESIGN                            */
-/* ============================================ */
+/* ================================================== */
+/* RESPONSIVE DESIGN — LAPTOPS                        */
+/* ================================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
 
-  header {
-    padding: 0 2rem;
-    gap: 1rem;
-  }
-
-  nav a {
-    padding: 0 0.85rem;
-    font-size: 0.78rem;
+  body main {
+    width: 90%;
   }
 
 }
 
 
+/* ================================================== */
+/* RESPONSIVE DESIGN — SMALLER LAPTOPS                 */
+/* ================================================== */
+
+@media (max-width: 1050px) {
+
+  header {
+    padding: 0 2rem;
+    gap: 1.25rem;
+  }
+
+  body nav a {
+    padding: 0 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  body .profile-layout {
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  body .profile-photo {
+    width: 270px;
+  }
+
+  body .profile-right p {
+    font-size: 1.1rem;
+  }
+
+  body .education-block ul li,
+  body .education-block ul li a {
+    font-size: 1rem;
+  }
+
+  body .publication-card h3 {
+    font-size: 1.1rem;
+  }
+
+}
+
+
+/* ================================================== */
+/* RESPONSIVE DESIGN — MOBILE DEVICES                 */
+/* ================================================== */
+
 @media (max-width: 720px) {
 
   header {
+    height: 60px;
     padding: 0 1rem;
     gap: 0.75rem;
   }
 
-  .wordmark-text {
+  body .wordmark-text {
     display: none;
   }
 
@@ -934,30 +1576,146 @@ body footer {
     display: none;
   }
 
-  nav a {
+  body nav a {
+    height: 60px;
     padding: 0 0.6rem;
     font-size: 0.72rem;
-    letter-spacing: 0.025em;
+    letter-spacing: 0.02em;
     flex-shrink: 0;
   }
 
-  main {
+
+  /* Full-width mobile layout */
+
+  body main {
+    width: 100%;
+    max-width: 100%;
+
     padding: 2.5rem 1.25rem 4rem;
   }
 
-  .page-title {
+
+  /* Mobile headings */
+
+  body .page-title,
+  body main:has(.profile-layout) .page-title {
     font-size: 2.5rem;
     letter-spacing: -0.035em;
   }
 
-  .page-subtitle {
+  body .page-subtitle {
+    font-size: 1rem;
+  }
+
+  body p {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+
+  /* Mobile profile layout */
+
+  body .profile-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  body .profile-photo {
+    width: 250px;
+    height: auto;
+  }
+
+  body .profile-icons a {
+    font-size: 2rem;
+  }
+
+  body .profile-right p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+
+  /* Mobile education */
+
+  body .education-block ul li,
+  body .education-block ul li a {
     font-size: 0.95rem;
   }
+
+
+  /* Mobile about page */
 
   .about-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+
+
+  /* Mobile research cards */
+
+  body .research-card {
+    grid-template-columns: 1fr;
+    padding: 1.1rem;
+    gap: 1.25rem;
+  }
+
+  body .research-figure img {
+    max-height: 330px;
+  }
+
+  body .research-intro,
+  body .research-intro p {
+    font-size: 1rem;
+  }
+
+  body .research-card h2,
+  body .latest-paper h2 {
+    font-size: 1.15rem;
+  }
+
+  body .research-card p,
+  body .latest-paper p {
+    font-size: 0.95rem;
+  }
+
+  body .latest-paper {
+    padding: 1.25rem;
+  }
+
+
+  /* Mobile publication cards */
+
+  body .publication-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  body .publication-card {
+    padding: 1.1rem;
+  }
+
+  body .publication-card.featured {
+    padding: 1.25rem;
+  }
+
+  body .publication-card h3 {
+    font-size: 1.15rem;
+  }
+
+  body .publication-card.featured h3 {
+    font-size: 1.25rem;
+  }
+
+  body .publication-authors {
+    font-size: 0.95rem;
+  }
+
+  body .publication-journal {
+    font-size: 0.8rem;
+  }
+
+
+  /* Mobile publication and conference lists */
 
   .pub-item,
   .talk-item {
@@ -965,216 +1723,28 @@ body footer {
     gap: 0.35rem;
   }
 
+  .talk-title {
+    font-size: 1rem;
+  }
+
+  .talk-meta {
+    font-size: 0.9rem;
+  }
+
+
+  /* Mobile teaching page */
+
   .teaching-item {
     grid-template-columns: 1fr;
     gap: 0.5rem;
   }
 
-  .research-card h2,
-  .latest-paper h2,
-  .publication-card h3 {
+  .teaching-body h3 {
     font-size: 1.1rem;
   }
 
-  .publication-card.featured h3 {
-    font-size: 1.2rem;
-  }
-
-  .talk-meta,
-  .publication-authors {
-    font-size: 0.85rem;
-  }
-
-  /* ============================================ */
-/* WIDER LAYOUT AND LARGER TYPOGRAPHY            */
-/* ============================================ */
-
-@media (min-width: 721px) {
-
-  /* Expand content area */
-
-  body main {
-    width: 85%;
-    max-width: 1440px;
-    padding: 3.5rem 2rem 5rem;
-  }
-
-
-  /* Larger page title */
-
-  body .page-title {
-    font-size: clamp(3rem, 4vw, 4.25rem);
-    font-weight: 750;
-    line-height: 1.15;
-    letter-spacing: -0.04em;
-  }
-
-
-  /* Larger research subtitle */
-
-  body .page-subtitle {
-    font-size: 1.3rem;
-    font-weight: 600;
-    line-height: 1.6;
-  }
-
-
-  /* Wider profile layout */
-
-  body .profile-layout {
-    grid-template-columns: minmax(240px, 350px) minmax(0, 1fr);
-    gap: clamp(2rem, 4vw, 4rem);
-    align-items: start;
-  }
-
-
-  /* Larger profile photo */
-
-  body .profile-photo {
-    width: 350px;
-    height: auto;
-    max-width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-  }
-
-
-  /* Research introduction */
-
-  body .profile-right p {
-    font-size: 1.25rem;
-    line-height: 1.8;
-  }
-
-
-  /* Social and academic icons */
-
-  body .profile-icons {
-    gap: 1.25rem;
-    margin-top: 0.75rem;
-  }
-
-  body .profile-icons a {
-    font-size: 2.4rem;
-  }
-
-
-  /* Education heading */
-
-  body .education-block h2 {
+  .teaching-body p {
     font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    margin-bottom: 1rem;
   }
-
-
-  /* Education entries */
-
-  body .education-block ul li,
-  body .education-block ul li a {
-    font-size: 1.125rem;
-    font-style: normal;
-    line-height: 1.7;
-  }
-
-  body .education-block ul li {
-    padding: 0.85rem 0;
-  }
-
-
-  /* Research page introduction */
-
-  body .research-intro {
-    max-width: 1150px;
-    font-size: 1.2rem;
-    line-height: 1.8;
-  }
-
-
-  /* Research and publication section headings */
-
-  body .section-heading,
-  body .highlights-title {
-    font-size: 1rem;
-    font-weight: 700;
-  }
-
-
-  /* Research card typography */
-
-  body .research-card h2,
-  body .latest-paper h2 {
-    font-size: 1.4rem;
-    font-weight: 700;
-  }
-
-  body .research-card p,
-  body .latest-paper p {
-    font-size: 1.1rem;
-    line-height: 1.75;
-  }
-
-
-  /* Publication card typography */
-
-  body .publication-card {
-    padding: 1.5rem;
-  }
-
-  body .publication-card h3 {
-    font-size: 1.25rem;
-    line-height: 1.45;
-  }
-
-  body .publication-card.featured h3 {
-    font-size: 1.5rem;
-  }
-
-  body .publication-journal {
-    font-size: 0.9rem;
-  }
-
-  body .publication-authors {
-    font-size: 1rem;
-  }
-
-  body .publication-year,
-  body .card-link {
-    font-size: 0.9rem;
-  }
-
-}
-
-
-/* ============================================ */
-/* SMALLER LAPTOP SCREENS                       */
-/* ============================================ */
-
-@media (min-width: 721px) and (max-width: 1100px) {
-
-  body main {
-    width: 95%;
-  }
-
-  body .profile-layout {
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 2rem;
-  }
-
-  body .profile-photo {
-    width: 260px;
-  }
-
-  body .profile-right p {
-    font-size: 1.05rem;
-  }
-
-  body .education-block ul li,
-  body .education-block ul li a {
-    font-size: 1rem;
-  }
-
-}
 
 }
