@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Condensed:wght@600;700;800&display=swap');
 
 
 /* ================================================== */
@@ -9,21 +9,22 @@
 :root {
 
   --font-main: 'Inter', Arial, Helvetica, sans-serif;
+  --font-head: 'Roboto Condensed', 'Helvetica Neue', Arial Narrow, sans-serif;
 
   --cream:      #ffffff;
-  --parchment:  #f1f6f5;
-  --chalk:      #d4e0df;
-  --rule:       #d5dfdf;
+  --parchment:  #f4f6f9;
+  --chalk:      #d3d9e1;
+  --rule:       #dde2e8;
 
-  --deep-ocean: #1a2e3b;
-  --slate:      #2d4a5a;
-  --seafoam:    #4a7c7e;
+  --deep-ocean: #0e1d2f;
+  --slate:      #2a3e52;
+  --seafoam:    #7c001f;
 
-  --sediment:   #8b7355;
-  --accent:     #6b4f3a;
+  --sediment:   #c46a1f;
+  --accent:     #c46a1f;
 
-  --ink:        #263238;
-  --muted:      #606b73;
+  --ink:        #1f2933;
+  --muted:      #5b6673;
 
 }
 
@@ -804,7 +805,7 @@ body .paper-figure figcaption {
 /* ================================================== */
 
 body .latest-paper {
-  background: #eef5f2;
+  background: #f4f6f9;
 
   border: 1px solid #bcd2cd;
   border-left: 5px solid var(--seafoam);
@@ -969,7 +970,7 @@ body .publication-card:hover {
 body .publication-card.featured {
   grid-column: 1 / -1;
 
-  background: #eef5f2;
+  background: #f4f6f9;
 
   border: 1px solid #bcd2cd;
   border-left: 5px solid var(--seafoam);
@@ -1170,7 +1171,7 @@ body .status {
   border-radius: 50px;
 
   color: #285c5d;
-  background: #e2f0ec;
+  background: #f6e6e9;
 
   padding: 0.25rem 0.85rem;
 
@@ -1334,7 +1335,7 @@ body .profiles a {
   color: var(--seafoam);
   background: var(--parchment);
 
-  border: 1px solid rgba(74, 124, 126, 0.3);
+  border: 1px solid rgba(124, 0, 31, 0.3);
   border-radius: 4px;
 }
 
@@ -1783,3 +1784,16 @@ body .publication-card.featured .publication-year {
   color: #a6192e;
 }
 
+
+
+/* ================================================== */
+/* HEADINGS: CONDENSED, MATCHING THE AGU 2026 SLIDES  */
+/* ================================================== */
+
+body main .page-title,
+body main h1.page-title,
+body main .sec-title {
+  font-family: var(--font-head) !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}

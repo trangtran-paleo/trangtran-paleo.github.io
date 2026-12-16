@@ -5,153 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trang Tran · Paleoclimate &amp; Organic Geochemistry</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%234a7c7e'/><path d='M0,42 Q15,30 30,42 Q45,54 60,42 Q75,30 100,42 L100,100 L0,100 Z' fill='%231a2e3b'/><rect x='8' y='55' width='84' height='7' fill='%236b4f3a' opacity='0.8'/><rect x='8' y='67' width='84' height='5' fill='%238b7355' opacity='0.7'/><rect x='8' y='77' width='84' height='7' fill='%236b4f3a' opacity='0.6'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23e39042'/><path d='M0,42 Q15,30 30,42 Q45,54 60,42 Q75,30 100,42 L100,100 L0,100 Z' fill='%230e1d2f'/><rect x='8' y='55' width='84' height='7' fill='%236b4f3a' opacity='0.8'/><rect x='8' y='67' width='84' height='5' fill='%238b7355' opacity='0.7'/><rect x='8' y='77' width='84' height='7' fill='%236b4f3a' opacity='0.6'/></svg>">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
   <style>
-    .profile-layout {
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 2.5rem;
-      align-items: start;
+    body { overflow-x: clip; }
+    body main.home { padding-top: 0; padding-bottom: 0; }
+    .band {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      padding: 4rem calc(50vw - 50%);
     }
-
-    .profile-left {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 1rem;
-    }
-
-    .profile-photo {
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--rule);
-      backface-visibility: hidden;
-      transform: translateZ(0);
-    }
-
-    .profile-name {
-      font-family: 'Libre Baskerville', serif;
-      font-size: 1.1rem;
-      font-weight: 400;
-      color: var(--deep-ocean);
-      margin: 0;
-    }
-
-    .profile-role {
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-style: italic;
-      line-height: 1.5;
-    }
-
-    .profile-icons {
-      display: flex;
-      gap: 0.75rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 0.25rem;
-    }
-
-    .profile-icons a {
-      color: var(--muted);
-      font-size: 2.1rem;
-      transition: color 0.2s;
-      text-decoration: none;
-    }
-    
-    .profile-icons a:hover {
-      color: var(--seafoam);
-    }
-
-    .profile-right {}
-
-    .profile-right p {
-      margin-bottom: 1.2rem;
-    }
-
-    .profile-right blockquote {
-      font-style: italic;
-      color: var(--muted);
-      border-left: 3px solid var(--rule);
-      padding-left: 1rem;
-      margin: 1.5rem 0;
-    }
-
-    .pub-note {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 2rem;
-    }
-
-    .education-block {
-      margin-top: 2rem;
-      border-top: 1.5px solid var(--rule);
-      padding-top: 1.5rem;
-    }
-
-    .education-block h2 {
+    .band.tint { background: var(--parchment); }
+    .band.dark { background: #0e1d2f; color: #e6ebf1; }
+    .band.dark .page-title { color: #fff; }
+    .band.dark .page-subtitle { color: #e39042; }
+    .band.dark .hero-bio { color: #d9e0e8; }
+    .band.dark .edu a { color: #f1f4f7; border-left-color: #2a3e52; }
+    .band.dark .edu a span { color: #9fb0c2; }
+    .band.dark .edu a:hover { border-left-color: #e39042; }
+    .band.dark .id-card { border-color: #2a3e52; box-shadow: 0 14px 40px rgba(0,0,0,0.35); }
+    .band.line { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .kicker {
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--seafoam);
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin: 0 0 0.75rem;
+      margin-bottom: 0.6rem;
     }
 
-    .education-block ul {
-      list-style: none;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .education-block ul li {
-      padding: 0.3rem 0;
-      border-bottom: 1px solid var(--rule);
-      font-style: italic;
-    }
-
-    .education-block ul li:last-child { border-bottom: none; }
-
-    @media (max-width: 720px) {
-      .profile-layout { grid-template-columns: 1fr; }
-      .profile-left { margin-bottom: 1rem; }
-    }
-    .education-block ul li a {
-      color: var(--muted);
-      text-decoration: none;
-      font-style: italic;
-      border-bottom: 1px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    
-    .education-block ul li a:hover {
-      color: var(--seafoam);
-      border-bottom-color: var(--seafoam);
-    }
-    .profile-links {
+    /* HERO */
+    .hero {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-      width: 280px;
-      margin-top: 0.5rem;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
     }
-    .profile-links a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.45rem 0.6rem;
-      border: 1px solid var(--rule);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--slate);
+    .hero .page-title { margin-bottom: 0.4rem; font-size: clamp(3rem, 4.5vw, 4.25rem); }
+    .hero .page-subtitle { margin-bottom: 1.6rem; }
+    .hero-bio { font-size: 1.1rem; line-height: 1.75; color: var(--ink); }
+    .edu {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 2rem;
+    }
+    .edu a {
+      display: block;
       text-decoration: none;
+      color: var(--ink);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      padding-left: 0.85rem;
+      border-left: 3px solid var(--chalk);
+      transition: border-color 0.2s;
+    }
+    .edu a span { display: block; font-size: 0.85rem; color: var(--muted); }
+    .edu a:hover { border-left-color: var(--seafoam); }
+
+    .id-card {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(26, 46, 59, 0.10);
+    }
+    .id-card img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 25%; }
+    .id-body { padding: 1.25rem 1.25rem 1.4rem; }
+    .id-aff { font-size: 0.95rem; font-weight: 600; line-height: 1.45; color: var(--deep-ocean); margin-bottom: 1rem; }
+    .id-aff span { display: block; font-weight: 400; color: var(--muted); font-size: 0.88rem; }
+    .profile-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .profile-links a {
+      display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--rule); border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; color: var(--slate);
+      text-decoration: none; background: #fff;
       transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
     .profile-links a i { font-size: 1.05rem; color: var(--seafoam); transition: color 0.2s; }
@@ -159,10 +89,63 @@
     .profile-links a:hover { background: var(--seafoam); border-color: var(--seafoam); color: #fff; }
     .profile-links a:hover i { color: #fff; }
 
+    .sec-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--deep-ocean);
+      margin-bottom: 2rem;
+    }
+    /* SELECTED PUBLICATIONS */
+    .pubs { list-style: none; padding: 0; margin: 0; }
+    .pub {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .pub:last-child { border-bottom: 1px solid var(--rule); }
+    .pbadge {
+      align-self: start;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fff;
+      background: var(--seafoam);
+      border-radius: 4px;
+      padding: 0.2rem 0.4rem;
+      margin-top: 0.25rem;
+    }
+    .ptitle { font-size: 1.08rem; font-weight: 600; line-height: 1.45; color: var(--deep-ocean); margin-bottom: 0.25rem; }
+    .pauthors { font-size: 0.98rem; line-height: 1.6; color: var(--ink); }
+    .pauthors u { text-decoration-color: var(--seafoam); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .pvenue { font-size: 0.98rem; line-height: 1.6; color: var(--muted); margin-bottom: 0.65rem; }
+    .pbtns { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .pbtn {
+      font: 600 0.78rem/1 var(--font-main);
+      letter-spacing: 0.03em;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--deep-ocean);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--deep-ocean);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .pbtn:hover, .pbtn[aria-expanded="true"] { background: var(--deep-ocean); color: #fff; }
+    .pstatus { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--seafoam); padding: 0.3rem 0.6rem; border: 1px solid var(--chalk); border-radius: 4px; background: #fff; }
+    .psum { margin: 0.85rem 0 0; padding: 0.85rem 1rem; background: #fff; border-left: 3px solid var(--seafoam); font-size: 0.95rem; line-height: 1.65; color: var(--ink); }
+    .metrics { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.7rem; min-height: 0; }
+    .metrics:empty { display: none; }
+    .more { margin-top: 1.75rem; font-weight: 600; }
+    .more a { color: var(--seafoam); text-decoration: none; }
+    .more a:hover { text-decoration: underline; }
+
     .agu-band {
-      margin-top: 3.5rem;
-      padding-top: 2rem;
-      border-top: 1.5px solid var(--rule);
       display: grid;
       grid-template-columns: 260px minmax(0, 1fr);
       gap: 2.5rem;
@@ -250,9 +233,15 @@
     .agu-session-text .agu-time { color: var(--muted); font-size: 0.85rem; }
     .agu-session-text .agu-conveners { color: var(--muted); font-size: 0.85rem; margin-bottom: 0; }
     @media (max-width: 1000px) {
+      .hero { grid-template-columns: 1fr; }
+      .id-card { max-width: 340px; }
       .agu-band { grid-template-columns: 1fr; gap: 1.25rem; }
     }
     @media (max-width: 720px) {
+      .band { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+      .edu { grid-template-columns: 1fr; }
+      .pub { grid-template-columns: 1fr; gap: 0.6rem; }
+      .pbadge { justify-self: start; }
       .agu-cards { grid-template-columns: 1fr; }
       .agu-session { grid-template-columns: 1fr; }
     }
@@ -264,8 +253,8 @@
   <a class="site-wordmark" href="index.html">
     <span class="logo-mark">
       <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='28' height='28'>
-        <circle cx='50' cy='50' r='50' fill='#4a7c7e'/>
-        <path d='M0,42 Q15,30 30,42 Q45,54 60,42 Q75,30 100,42 L100,100 L0,100 Z' fill='#1a2e3b'/>
+        <circle cx='50' cy='50' r='50' fill='#e39042'/>
+        <path d='M0,42 Q15,30 30,42 Q45,54 60,42 Q75,30 100,42 L100,100 L0,100 Z' fill='#0e1d2f'/>
         <rect x='8' y='55' width='84' height='7' fill='#6b4f3a' opacity='0.8'/>
         <rect x='8' y='67' width='84' height='5' fill='#8b7355' opacity='0.7'/>
         <rect x='8' y='77' width='84' height='7' fill='#6b4f3a' opacity='0.6'/>
@@ -282,49 +271,45 @@
   </nav>
 </header>
 
-<main>
-  <h1 class="page-title"><strong>Trang</strong> Tran</h1>
-  <p class="page-subtitle">Paleoclimatology &nbsp;·&nbsp; Paleoceanography &nbsp;·&nbsp; Organic Geochemistry</p>
-  <hr class="section-rule">
+<main class="home">
 
-  <div class="profile-layout">
-
-    <!-- LEFT: photo + name + links -->
-    <div class="profile-left">
-      <img src="mypic800x.jpg" alt="Trang Tran, PhD candidate at the University of Arizona" class="profile-photo">
-      
-    <div class="profile-links">
-      <a href="TrangTran_CV2026_updated.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i>CV</a>
-      <a href="https://scholar.google.com/citations?hl=en&amp;user=mCYR0iYAAAAJ" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i>Scholar</a>
-      <a href="https://orcid.org/0000-0002-1700-2809" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i>ORCID</a>
-      <a href="https://github.com/trangtran-paleo" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
-      <a class="wide" href="mailto:trang129@arizona.edu"><i class="fa-regular fa-envelope"></i>trang129@arizona.edu</a>
-    </div>
-      
-    </div>
-
-    <!-- RIGHT: bio + education -->
-    <div class="profile-right">
-      <p>
+  <section class="band dark">
+    <div class="hero">
+      <div>
+        <h1 class="page-title"><strong>Trang</strong> Tran</h1>
+        <p class="page-subtitle">Paleoclimatology &nbsp;·&nbsp; Paleoceanography &nbsp;·&nbsp; Organic Geochemistry</p>
+        <p class="hero-bio">
         My research interests lie in paleoclimatology, paleoceanography, and organic geochemistry.
         I study past climate change using organic geochemical proxies and
         climate model simulations — investigating how ocean temperatures and
         hydroclimate respond to elevated atmospheric CO₂ and abrupt climate
         shifts on geological timescales.
-      </p>
-
-      <div class="education-block">
-        <h2>Education</h2>
-        <ul>
-        <li><a href="https://geo.arizona.edu/" target="_blank">Ph.D. candidate — University of Arizona, USA</a></li>
-        <li><a href="https://www.csulb.edu/earth-science" target="_blank">M.Sc. Geological Sciences — CSU Long Beach, USA</a></li>
-        <li><a href="https://sis.vnu.edu.vn/" target="_blank">M.Sc. Climate Change — VNU-SIS, Vietnam</a></li>
-        <li><a href="https://english.hus.vnu.edu.vn/" target="_blank">B.Sc. Geology — VNU-HUS, Vietnam</a></li>
-        </ul>
+        </p>
+        <div class="edu">
+          <a href="https://geo.arizona.edu/" target="_blank" rel="noopener">Ph.D. candidate, Geosciences<span>University of Arizona, USA</span></a>
+          <a href="https://www.csulb.edu/earth-science" target="_blank" rel="noopener">M.Sc. Geological Sciences<span>CSU Long Beach, USA</span></a>
+          <a href="https://sis.vnu.edu.vn/" target="_blank" rel="noopener">M.Sc. Climate Change<span>VNU-SIS, Vietnam</span></a>
+          <a href="https://english.hus.vnu.edu.vn/" target="_blank" rel="noopener">B.Sc. Geology<span>VNU-HUS, Vietnam</span></a>
+        </div>
       </div>
-    </div>
 
-  </div>
+      <aside class="id-card">
+        <img src="mypic800x.jpg" alt="Trang Tran, PhD candidate at the University of Arizona">
+        <div class="id-body">
+          <div class="id-aff">Department of Geosciences<span>University of Arizona, Tucson</span></div>
+          <div class="profile-links">
+            <a href="TrangTran_CV2026_updated.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i>CV</a>
+            <a href="https://scholar.google.com/citations?hl=en&amp;user=mCYR0iYAAAAJ" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i>Scholar</a>
+            <a href="https://orcid.org/0000-0002-1700-2809" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i>ORCID</a>
+            <a href="https://github.com/trangtran-paleo" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
+            <a class="wide" href="mailto:trang129@arizona.edu"><i class="fa-regular fa-envelope"></i>trang129@arizona.edu</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band line">
   <section class="agu-band">
     <div class="agu-intro">
       <div class="agu-kicker">AGU26 Fall Meeting</div>
@@ -356,11 +341,82 @@
     </a>
     </div>
   </section>
+  </section>
+
+  <section class="band tint">
+    <h2 class="sec-title">Selected publications</h2>
+    <ol class="pubs">
+      <li class="pub">
+        <div class="pbadge">SCI ADV</div>
+        <div>
+          <div class="ptitle">Precession dominates hydroclimate variability at the edge of the tropics</div>
+          <div class="pauthors"><u>Trang T. Tran</u>, Jessica E. Tierney, Ann E. Holbourn, and David S. Battisti</div>
+          <div class="pvenue"><em>Science Advances</em>, in press</div>
+          <div class="pbtns">
+            <button type="button" class="pbtn" aria-expanded="false" aria-controls="sum0">Summary</button>
+            <span class="pstatus">In press</span>
+          </div>
+          <p class="psum" id="sum0" hidden>New leaf-wax isotope records from the southern edge of the Indo-Pacific Warm Pool, combined with a synthesis of tropical hydroclimate records and climate model simulations, show how tropical rainfall varies across orbital timescales.</p>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pbadge">PALO</div>
+        <div>
+          <div class="ptitle">Biomarker constraints on Indo-Pacific Warm Pool temperature during the Late Pleistocene: The role of orbital forcing</div>
+          <div class="pauthors"><u>Trang T. Tran</u>, Jessica E. Tierney, Ann E. Holbourn, and Ronnakrit Rattanasriampaipong</div>
+          <div class="pvenue"><em>Paleoceanography and Paleoclimatology</em>, 2026</div>
+          <div class="pbtns">
+            <button type="button" class="pbtn" aria-expanded="false" aria-controls="sum1">Summary</button>
+            <a class="pbtn" href="https://doi.org/10.1029/2025PA005276" target="_blank" rel="noopener">DOI</a>
+          </div>
+          <p class="psum" id="sum1" hidden>Three independent temperature proxies from IODP Site U1482 show how glacial&ndash;interglacial cycles and precession influence sea surface temperature and productivity across the Indo-Pacific Warm Pool.</p>
+          <div class="metrics">
+            <span class="altmetric-embed" data-badge-type="2" data-badge-popover="right" data-doi="10.1029/2025PA005276" data-hide-no-mentions="true"></span>
+            <span class="__dimensions_badge_embed__" data-doi="10.1029/2025PA005276" data-style="small_rectangle" data-hide-zero-citations="true"></span>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pbadge">QSR</div>
+        <div>
+          <div class="ptitle">Biomarker reconstructions of temperature and hydroclimate variability in Vietnam during Marine Isotope Stage 3</div>
+          <div class="pauthors"><u>Trang T. Tran</u>, Lora Stevens, Jessica E. Tierney, and Tich Vu-Van</div>
+          <div class="pvenue"><em>Quaternary Science Reviews</em>, 341, 108893, 2024</div>
+          <div class="pbtns">
+            <button type="button" class="pbtn" aria-expanded="false" aria-controls="sum2">Summary</button>
+            <a class="pbtn" href="https://doi.org/10.1016/j.quascirev.2024.108893" target="_blank" rel="noopener">DOI</a>
+          </div>
+          <p class="psum" id="sum2" hidden>Terrestrial biomarkers reveal the coupled roles of obliquity, precession, and continental shelf exposure in shaping regional climate and vegetation in central Vietnam during Marine Isotope Stage 3.</p>
+          <div class="metrics">
+            <span class="altmetric-embed" data-badge-type="2" data-badge-popover="right" data-doi="10.1016/j.quascirev.2024.108893" data-hide-no-mentions="true"></span>
+            <span class="__dimensions_badge_embed__" data-doi="10.1016/j.quascirev.2024.108893" data-style="small_rectangle" data-hide-zero-citations="true"></span>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <p class="more"><a href="publications.html">All publications and presentations &rarr;</a></p>
+  </section>
+
 </main>
 
 <footer>
   &copy; 2026 Trang Tran &nbsp;·&nbsp; University of Arizona
 </footer>
 
+
+<script>
+{
+  document.querySelectorAll('.pub .pbtn[aria-controls]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = document.getElementById(b.getAttribute('aria-controls'));
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!open));
+      p.hidden = open;
+    });
+  });
+}
+</script>
+<script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+<script async src="https://badge.dimensions.ai/badge.js" charset="utf-8"></script>
 </body>
 </html>
