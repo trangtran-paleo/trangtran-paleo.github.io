@@ -1782,29 +1782,4 @@ body .publication-card.featured .card-link,
 body .publication-card.featured .publication-year {
   color: #a6192e;
 }
-/* ============================================ */
-/* SCIENCE ADVANCES — RESEARCH HIGHLIGHT        */
-/* ============================================ */
 
-body .latest-paper {
-  background: #ffffff;
-  border: 1px solid #e2c5ca;
-  border-left: 5px solid #a6192e;
-  border-radius: 10px;
-}
-
-body .latest-paper .card-label,
-body .latest-paper .latest-meta .journal,
-body .latest-paper .card-link {
-  color: #a6192e;
-}
-
-body .latest-paper .status {
-  color: #a6192e;
-  background: #fcebed;
-  border: 1px solid #dbaab2;
-}
-
-body .latest-paper .card-link:hover {
-  color: #791322;
-}
