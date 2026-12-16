@@ -17,10 +17,6 @@
     .band.dark .page-title { color: #fff; margin-bottom: 1.25rem; }
     .lead { font-size: 1.2rem; line-height: 1.8; color: #d9e0e8; max-width: 52rem; }
 
-    .path { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-    .path li { padding: 1rem 1.1rem; border-top: 3px solid #e39042; background: rgba(255,255,255,0.04); }
-    .path b { display: block; color: #fff; font-size: 1rem; margin-bottom: 0.25rem; }
-    .path span { font-size: 0.88rem; line-height: 1.5; color: #9fb0c2; }
 
     .sec-title { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; color: var(--deep-ocean); margin-bottom: 1.5rem; }
     .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
@@ -37,11 +33,9 @@
 
     @media (max-width: 900px) {
       .two { grid-template-columns: 1fr; }
-      .path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 560px) {
       .band { padding-top: 2.75rem; padding-bottom: 2.75rem; }
-      .path { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -79,12 +73,6 @@
       where my parents still live. Our village is tucked between towering limestone mountains,
       where rice paddies blanket the lowland valleys. Very beautiful!
     </p>
-    <ol class="path">
-      <li><b>Hoa Binh, Vietnam</b><span>Where I grew up</span></li>
-      <li><b>Hanoi</b><span>B.Sc. Geology and M.Sc. Climate Change, Vietnam National University</span></li>
-      <li><b>Long Beach, CA</b><span>M.Sc. Geological Sciences, CSU Long Beach</span></li>
-      <li><b>Tucson, AZ</b><span>Ph.D. candidate, University of Arizona</span></li>
-    </ol>
   </section>
 
   <section class="band">
