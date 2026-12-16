@@ -17,7 +17,7 @@
       padding: 4rem calc(50vw - 50%);
     }
     .band.tint { background: var(--parchment); }
-    .band.dark { background: #0e1d2f; color: #e6ebf1; padding-top: 2.75rem; padding-bottom: 2.75rem; }
+    .band.dark { background: #0e1d2f; color: #e6ebf1; padding-top: 3.5rem; padding-bottom: 3.5rem; }
     .band.dark .page-title { color: #fff; }
     .band.dark .page-subtitle { color: #e39042; }
     .band.dark .hero-bio { color: #d9e0e8; }
@@ -38,16 +38,16 @@
     /* HERO */
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 290px;
+      grid-template-columns: minmax(0, 1fr) 300px;
       gap: clamp(2rem, 5vw, 4.5rem);
       align-items: start;
     }
     .hero .page-title { margin-bottom: 0.4rem; font-size: clamp(3rem, 4.5vw, 4.25rem); }
-    .hero .page-subtitle { margin-bottom: 1.1rem; }
-    .hero-bio { font-size: 1.05rem; line-height: 1.65; color: var(--ink); }
+    .hero .page-subtitle { margin-bottom: 1.4rem; }
+    .hero-bio { font-size: 1.08rem; line-height: 1.7; color: var(--ink); }
     .edu-box {
-      margin-top: 1.5rem;
-      padding: 1rem 1.4rem 1.1rem;
+      margin-top: 1.9rem;
+      padding: 1.15rem 1.45rem 1.25rem;
       background: #16283b;
       border: 1px solid #23364a;
       border-radius: 10px;
@@ -86,7 +86,7 @@
       overflow: hidden;
       box-shadow: 0 10px 30px rgba(26, 46, 59, 0.10);
     }
-    .id-card img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: center 22%; }
+    .id-card img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 25%; }
     .id-body { padding: 1rem 1.1rem 1.1rem; }
     .id-aff { font-size: 0.95rem; font-weight: 600; line-height: 1.45; color: var(--deep-ocean); margin-bottom: 0.8rem; }
     .id-aff span { display: block; font-weight: 400; color: var(--muted); font-size: 0.88rem; }
@@ -252,7 +252,7 @@
       .agu-band { grid-template-columns: 1fr; gap: 1.25rem; }
     }
     @media (max-width: 720px) {
-      .band { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+      .band { padding-top: 3.5rem; padding-bottom: 3.5rem; }
       .edu { grid-template-columns: 1fr; }
       .pub { grid-template-columns: 1fr; gap: 0.6rem; }
       .pbadge { justify-self: start; }
