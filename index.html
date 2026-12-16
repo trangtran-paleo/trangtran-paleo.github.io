@@ -191,7 +191,7 @@
     .agu-all:hover { text-decoration: underline; }
     .agu-cards {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
     }
     .agu-card {
@@ -224,11 +224,37 @@
       flex: 1;
     }
     .agu-time { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .agu-session {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 1rem;
+      padding: 1.2rem;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s;
+    }
+    .agu-session:hover { box-shadow: 0 6px 20px rgba(26,46,59,0.10); }
+    .agu-session img { width: 100%; border-radius: 4px; display: block; }
+    .agu-session-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--deep-ocean);
+      margin-bottom: 0.75rem;
+    }
+    .agu-session-text p { font-size: 0.95rem; line-height: 1.6; color: var(--ink); margin-bottom: 0.6rem; }
+    .agu-session-text .agu-time { color: var(--muted); font-size: 0.85rem; }
+    .agu-session-text .agu-conveners { color: var(--muted); font-size: 0.85rem; margin-bottom: 0; }
     @media (max-width: 1000px) {
       .agu-band { grid-template-columns: 1fr; gap: 1.25rem; }
     }
     @media (max-width: 720px) {
       .agu-cards { grid-template-columns: 1fr; }
+      .agu-session { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -305,12 +331,8 @@
       <div class="agu-when">7&ndash;11 December 2026<br>San Francisco, CA</div>
       <a class="agu-all" href="https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Home/0" target="_blank" rel="noopener">AGU26 meeting app &rarr;</a>
     </div>
+    <div class="agu-right">
     <div class="agu-cards">
-      <a class="agu-card" href="https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Home/0" target="_blank" rel="noopener">
-        <div class="agu-role">Convener &nbsp;|&nbsp; PP41E</div>
-        <div class="agu-title">Southeast Asia and the Indo-Pacific: Past, Present, and Future Climate and Environment</div>
-        <div class="agu-time">Poster session · Thu, Dec 10 · 8:30 am–12:00 pm</div>
-      </a>
       <a class="agu-card" href="https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Home/0" target="_blank" rel="noopener">
         <div class="agu-role">Oral talk &nbsp;|&nbsp; PP21A-05</div>
         <div class="agu-title">Precession dominates hydroclimate at the edge of the tropics</div>
@@ -321,6 +343,17 @@
         <div class="agu-title">Evolution of sea surface temperature, hydroclimate, and vegetation in the southern IPWP since the late Miocene</div>
         <div class="agu-time">Thu, Dec 10 · 8:30 am–12:00 pm</div>
       </a>
+    </div>
+    <a class="agu-session" href="https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Home/0" target="_blank" rel="noopener">
+      <img src="AGU2026.jpg" alt="Flyer for AGU 2026 session Southeast Asia and the Indo-Pacific: Past, Present, and Future Climate and Environment, listing invited speakers and conveners" loading="lazy">
+      <div class="agu-session-text">
+        <div class="agu-role">Session co-convener &nbsp;|&nbsp; PP41E</div>
+        <div class="agu-session-title">Southeast Asia and the Indo-Pacific: Past, Present, and Future Climate and Environment</div>
+        <p>The fifth year of the PaleoSEA session at AGU, featuring invited speakers Daniel Ibarra (Brown University) and Xiaojing Du (George Mason University).</p>
+        <p class="agu-time">Poster session &middot; Thu, Dec 10 &middot; 8:30 am&ndash;12:00 pm</p>
+        <p class="agu-conveners">Conveners: Shouyi (Shawn) Wang, Trang T. Tran, Elizabeth Patterson, Ronnakrit Rattanasriampaipong, Jahmaine Renzo Yambing</p>
+      </div>
+    </a>
     </div>
   </section>
 </main>
