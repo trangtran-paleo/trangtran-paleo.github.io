@@ -1745,3 +1745,40 @@ body .education-block li a {
   }
 
 }
+
+/* ============================================ */
+/* SCIENCE ADVANCES — FEATURED PUBLICATION      */
+/* ============================================ */
+
+body .publication-card.featured {
+  background: #ffffff;
+  border: 1px solid #e2c5ca;
+  border-left: 5px solid #a6192e;
+  border-radius: 10px;
+}
+
+body .publication-card.featured .publication-journal {
+  color: #a6192e;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+body .publication-card.featured h3 {
+  color: var(--deep-ocean);
+}
+
+body .publication-card.featured .publication-footer {
+  border-top-color: #ead7da;
+}
+
+body .publication-card.featured .status {
+  color: #a6192e;
+  background: #fcebed;
+  border: 1px solid #dbaab2;
+}
+
+body .publication-card.featured .card-link,
+body .publication-card.featured .publication-year {
+  color: #a6192e;
+}
