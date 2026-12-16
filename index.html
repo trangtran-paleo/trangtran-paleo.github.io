@@ -21,7 +21,7 @@
     .band.dark .page-title { color: #fff; }
     .band.dark .page-subtitle { color: #e39042; }
     .band.dark .hero-bio { color: #d9e0e8; }
-    .band.dark .edu a { color: #f1f4f7; border-left-color: #2a3e52; }
+    .band.dark .edu a { color: #f1f4f7; border-left-color: #e39042; }
     .band.dark .edu a span { color: #9fb0c2; }
     .band.dark .edu a:hover { border-left-color: #e39042; }
     .band.dark .id-card { border-color: #2a3e52; box-shadow: 0 14px 40px rgba(0,0,0,0.35); }
@@ -45,6 +45,21 @@
     .hero .page-title { margin-bottom: 0.4rem; font-size: clamp(3rem, 4.5vw, 4.25rem); }
     .hero .page-subtitle { margin-bottom: 1.6rem; }
     .hero-bio { font-size: 1.1rem; line-height: 1.75; color: var(--ink); }
+    .edu-box {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem 1.4rem;
+      background: #16283b;
+      border: 1px solid #23364a;
+      border-radius: 10px;
+    }
+    .edu-box .edu { margin-top: 0.85rem; }
+    .edu-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e39042;
+    }
     .edu {
       margin-top: 2rem;
       display: grid;
@@ -84,10 +99,10 @@
       text-decoration: none; background: #fff;
       transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
-    .profile-links a i { font-size: 1.05rem; color: var(--seafoam); transition: color 0.2s; }
+    .profile-links a i { font-size: 1.05rem; color: #e39042; transition: color 0.2s; }
     .profile-links a.wide { grid-column: 1 / -1; font-weight: 500; }
     .profile-links a.mid { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.25rem); }
-    .profile-links a:hover { background: var(--seafoam); border-color: var(--seafoam); color: #fff; }
+    .profile-links a:hover { background: #e39042; border-color: #e39042; color: #fff; }
     .profile-links a:hover i { color: #fff; }
 
     .sec-title {
@@ -284,11 +299,14 @@
         hydroclimate respond to elevated atmospheric CO₂ and abrupt climate
         shifts on geological timescales.
         </p>
+        <div class="edu-box">
+        <div class="edu-label">Education</div>
         <div class="edu">
           <a href="https://geo.arizona.edu/" target="_blank" rel="noopener">Ph.D. candidate, Geosciences<span>University of Arizona, USA</span></a>
           <a href="https://www.csulb.edu/earth-science" target="_blank" rel="noopener">M.Sc. Geological Sciences<span>CSU Long Beach, USA</span></a>
           <a href="https://sis.vnu.edu.vn/" target="_blank" rel="noopener">M.Sc. Climate Change<span>VNU-SIS, Vietnam</span></a>
           <a href="https://english.hus.vnu.edu.vn/" target="_blank" rel="noopener">B.Sc. Geology<span>VNU-HUS, Vietnam</span></a>
+        </div>
         </div>
       </div>
 
