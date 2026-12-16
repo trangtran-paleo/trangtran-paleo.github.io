@@ -95,8 +95,8 @@
     }
 
     .education-block h2 {
-      font-family: 'Source Code Pro', monospace;
-      font-size: 0.68rem;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--seafoam);
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -133,6 +133,103 @@
       color: var(--seafoam);
       border-bottom-color: var(--seafoam);
     }
+    .profile-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      width: 280px;
+      margin-top: 0.5rem;
+    }
+    .profile-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .profile-links a i { font-size: 1.05rem; color: var(--seafoam); transition: color 0.2s; }
+    .profile-links a.wide { grid-column: 1 / -1; font-weight: 500; }
+    .profile-links a:hover { background: var(--seafoam); border-color: var(--seafoam); color: #fff; }
+    .profile-links a:hover i { color: #fff; }
+
+    .agu-band {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--rule);
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+    .agu-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--seafoam);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .agu-when {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--deep-ocean);
+      margin-bottom: 0.9rem;
+    }
+    .agu-all {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--seafoam);
+      text-decoration: none;
+    }
+    .agu-all:hover { text-decoration: underline; }
+    .agu-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .agu-card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.1rem 1.2rem;
+      background: var(--parchment);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--seafoam);
+      border-radius: 6px;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .agu-card:hover { box-shadow: 0 6px 20px rgba(26,46,59,0.10); transform: translateY(-2px); }
+    .agu-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .agu-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--deep-ocean);
+      margin-bottom: 0.6rem;
+      flex: 1;
+    }
+    .agu-time { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 1000px) {
+      .agu-band { grid-template-columns: 1fr; gap: 1.25rem; }
+    }
+    @media (max-width: 720px) {
+      .agu-cards { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -154,7 +251,7 @@
     <a href="index.html" class="active">Home</a>
     <a href="projects.html">Projects</a>
     <a href="publications.html">Publications</a>
-    <a href="teaching.html">Teaching</a>
+    <a href="teaching.html">Teaching &amp; Service</a>
   <a href="myself.html">About</a>
   </nav>
 </header>
@@ -168,18 +265,14 @@
 
     <!-- LEFT: photo + name + links -->
     <div class="profile-left">
-      <img src="mypic800x.jpg" alt="mypic" class="profile-photo">
+      <img src="mypic800x.jpg" alt="Trang Tran, PhD candidate at the University of Arizona" class="profile-photo">
       
-    <div class="profile-icons">
-      <a href="https://orcid.org/0000-0002-1700-2809" target="_blank" title="ORCID">
-        <i class="fa-brands fa-orcid"></i>
-      </a>
-      <a href="https://scholar.google.com/citations?hl=en&pli=1&user=mCYR0iYAAAAJ" target="_blank" title="Google Scholar">
-        <i class="ai ai-google-scholar"></i>
-      </a>
-      <a href="https://trangtran-paleo.github.io/TrangTran_CV2026_updated.pdf" target="_blank" title="CV">
-        <i class="fa-regular fa-file-lines"></i>
-      </a>
+    <div class="profile-links">
+      <a href="TrangTran_CV2026_updated.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i>CV</a>
+      <a href="https://scholar.google.com/citations?hl=en&amp;user=mCYR0iYAAAAJ" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i>Scholar</a>
+      <a href="https://orcid.org/0000-0002-1700-2809" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i>ORCID</a>
+      <a href="https://github.com/trangtran-paleo" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
+      <a class="wide" href="mailto:trang129@arizona.edu"><i class="fa-regular fa-envelope"></i>trang129@arizona.edu</a>
     </div>
       
     </div>
@@ -206,6 +299,30 @@
     </div>
 
   </div>
+  <section class="agu-band">
+    <div class="agu-intro">
+      <div class="agu-kicker">AGU26 Fall Meeting</div>
+      <div class="agu-when">7&ndash;11 December 2026<br>San Francisco, CA</div>
+      <a class="agu-all" href="https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Home/0" target="_blank" rel="noopener">AGU26 meeting app &rarr;</a>
+    </div>
+    <div class="agu-cards">
+      <a class="agu-card" href="https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Home/0" target="_blank" rel="noopener">
+        <div class="agu-role">Convener &nbsp;|&nbsp; PP41E</div>
+        <div class="agu-title">Southeast Asia and the Indo-Pacific: Past, Present, and Future Climate and Environment</div>
+        <div class="agu-time">Poster session · Thu, Dec 10 · 8:30 am–12:00 pm</div>
+      </a>
+      <a class="agu-card" href="https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Home/0" target="_blank" rel="noopener">
+        <div class="agu-role">Oral talk &nbsp;|&nbsp; PP21A-05</div>
+        <div class="agu-title">Precession dominates hydroclimate at the edge of the tropics</div>
+        <div class="agu-time">Tue, Dec 8 · 9:10–9:20 am</div>
+      </a>
+      <a class="agu-card" href="https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Home/0" target="_blank" rel="noopener">
+        <div class="agu-role">Poster &nbsp;|&nbsp; PP41E-0866</div>
+        <div class="agu-title">Evolution of sea surface temperature, hydroclimate, and vegetation in the southern IPWP since the late Miocene</div>
+        <div class="agu-time">Thu, Dec 10 · 8:30 am–12:00 pm</div>
+      </a>
+    </div>
+  </section>
 </main>
 
 <footer>

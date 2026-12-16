@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teaching · Trang Tran</title>
+  <title>Teaching &amp; Service · Trang Tran</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%234a7c7e'/><path d='M0,42 Q15,30 30,42 Q45,54 60,42 Q75,30 100,42 L100,100 L0,100 Z' fill='%231a2e3b'/><rect x='8' y='55' width='84' height='7' fill='%236b4f3a' opacity='0.8'/><rect x='8' y='67' width='84' height='5' fill='%238b7355' opacity='0.7'/><rect x='8' y='77' width='84' height='7' fill='%236b4f3a' opacity='0.6'/></svg>">
   <style>
@@ -14,20 +14,25 @@
       margin-bottom: 3rem;
     }
 
-    .institution-label {
-      text-align: right;
-      font-family: 'Libre Baskerville', serif;
-      font-size: 1.6rem;
-      color: var(--chalk);
-      font-weight: 400;
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.02em;
+    .group-heading {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--seafoam);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 0.25rem;
     }
 
-    .institution-rule {
-      border: none;
-      border-top: 1px solid var(--rule);
-      margin-bottom: 2.5rem;
+    .institution-label {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-list .talk-item { grid-template-columns: 110px minmax(0, 1fr); }
+    @media (max-width: 720px) {
+      .service-list .talk-item { grid-template-columns: 1fr; gap: 0.2rem; }
     }
 
     .course-grid {
@@ -65,8 +70,8 @@
     }
 
     .course-card-role {
-      font-family: 'Source Code Pro', monospace;
-      font-size: 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 700;
       color: var(--seafoam);
       letter-spacing: 0.15em;
       text-transform: uppercase;
@@ -74,9 +79,8 @@
     }
 
     .course-card-title {
-      font-family: 'Libre Baskerville', serif;
       font-size: 1.2rem;
-      font-weight: 400;
+      font-weight: 700;
       color: var(--deep-ocean);
       margin-bottom: 0.75rem;
       line-height: 1.3;
@@ -93,10 +97,9 @@
 
     .course-card-terms {
       margin-top: 1rem;
-      font-family: 'Source Code Pro', monospace;
-      font-size: 0.68rem;
-      color: var(--sediment);
-      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--seafoam);
     }
 
     @media (max-width: 720px) {
@@ -124,17 +127,17 @@
     <a href="index.html">Home</a>
     <a href="projects.html">Projects</a>
     <a href="publications.html">Publications</a>
-    <a href="teaching.html" class="active">Teaching</a>
+    <a href="teaching.html" class="active">Teaching &amp; Service</a>
     <a href="myself.html">About</a>
   </nav>
 </header>
 
 <main>
-  <h1 class="page-title">Teaching</h1>
+  <h1 class="page-title">Teaching &amp; Service</h1>
   <hr class="section-rule">
 
-  <div class="institution-label" style="color:#8B6914;">California State University, Long Beach</div>
-  <hr class="institution-rule">
+  <h2 class="group-heading">Teaching</h2>
+  <div class="institution-label">California State University, Long Beach</div>
 
   <div class="course-grid">
 
@@ -164,14 +167,52 @@
         <div class="course-card-role">Teaching Assistant</div>
         <div class="course-card-title">GEOL 160L · Introduction to Oceanography</div>
         <p class="course-card-desc">
-          Field and laboratory study of the marine environment. Analysis of maps,
-        and shore and on-water field trips for experience in use of oceanographic
-          instruments and interpretation of results.
+          Field and laboratory study of the marine environment, including map analysis
+          and shore and on-water field trips that give hands-on experience with
+          oceanographic instruments and data interpretation.
         </p>
         <div class="course-card-terms">Spring 2023</div>
       </div>
     </div>
 
+  </div>
+  <h2 class="group-heading">Service &amp; Mentoring</h2>
+  <div class="talk-list service-list">
+    <div class="talk-item">
+      <div class="talk-year">2026</div>
+      <div>
+        <div class="talk-title">Session Co-convener</div>
+        <div class="talk-meta">AGU Fall Meeting, San Francisco, CA</div>
+      </div>
+    </div>
+    <div class="talk-item">
+      <div class="talk-year">2026</div>
+      <div>
+        <div class="talk-title">Peer Reviewer</div>
+        <div class="talk-meta"><em>Communications Earth &amp; Environment</em></div>
+      </div>
+    </div>
+    <div class="talk-item">
+      <div class="talk-year">2023</div>
+      <div>
+        <div class="talk-title">Judge, Outstanding Student Presentation Awards</div>
+        <div class="talk-meta">American Geophysical Union</div>
+      </div>
+    </div>
+    <div class="talk-item">
+      <div class="talk-year">2022&ndash;2023</div>
+      <div>
+        <div class="talk-title">Graduate Mentor</div>
+        <div class="talk-meta">Mentored three incoming graduate students, California State University, Long Beach</div>
+      </div>
+    </div>
+    <div class="talk-item">
+      <div class="talk-year">2022, 2023</div>
+      <div>
+        <div class="talk-title">Outreach Volunteer</div>
+        <div class="talk-meta"><em>Shark @ The Beach</em>, a public science event at California State University, Long Beach</div>
+      </div>
+    </div>
   </div>
 </main>
 
