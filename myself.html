@@ -7,46 +7,41 @@
   <link rel="stylesheet" href="style.css?v=20261215">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23e39042'/><path d='M0,42 Q15,30 30,42 Q45,54 60,42 Q75,30 100,42 L100,100 L0,100 Z' fill='%230e1d2f'/><rect x='8' y='55' width='84' height='7' fill='%236b4f3a' opacity='0.8'/><rect x='8' y='67' width='84' height='5' fill='%238b7355' opacity='0.7'/><rect x='8' y='77' width='84' height='7' fill='%236b4f3a' opacity='0.6'/></svg>">
   <style>
-    .about-me-body {
-      max-width: 680px;
-    }
+    body { overflow-x: clip; }
+    body main.about { padding-top: 0; padding-bottom: 0; }
+    .band { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: 4rem calc(50vw - 50%); }
+    .band.tint { background: var(--parchment); }
+    .band.dark { background: #0e1d2f; color: #e6ebf1; }
+    .kicker { font-size: 0.8rem; font-weight: 700; color: var(--seafoam); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .band.dark .kicker { color: #e39042; }
+    .band.dark .page-title { color: #fff; margin-bottom: 1.25rem; }
+    .lead { font-size: 1.2rem; line-height: 1.8; color: #d9e0e8; max-width: 52rem; }
 
-    .about-me-body p {
-      font-size: 1.05rem;
-      line-height: 1.85;
-      color: var(--ink);
-      margin-bottom: 1.5rem;
-    }
+    .path { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .path li { padding: 1rem 1.1rem; border-top: 3px solid #e39042; background: rgba(255,255,255,0.04); }
+    .path b { display: block; color: #fff; font-size: 1rem; margin-bottom: 0.25rem; }
+    .path span { font-size: 0.88rem; line-height: 1.5; color: #9fb0c2; }
 
-    .about-me-body a {
-      color: var(--seafoam);
-      text-decoration: none;
-      border-bottom: 1px solid var(--rule);
-      transition: border-color 0.2s;
-    }
+    .sec-title { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; color: var(--deep-ocean); margin-bottom: 1.5rem; }
+    .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+    .prose p { font-size: 1.05rem; line-height: 1.8; color: var(--ink); margin-bottom: 1.25rem; }
+    .prose a { color: var(--seafoam); text-decoration: none; border-bottom: 1px solid currentColor; }
+    .video-embed { aspect-ratio: 16 / 9; width: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(14, 29, 47, 0.15); }
+    .video-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .video-caption { font-size: 0.88rem; color: var(--muted); margin-top: 0.75rem; }
+    .highlight { border-left: 4px solid var(--seafoam); background: #fff; padding: 1.25rem 1.4rem; border-radius: 0 8px 8px 0; }
+    .highlight p:last-child { margin-bottom: 0; }
+    .more { font-weight: 600; margin-top: 0.5rem; }
+    .more a { color: var(--seafoam); text-decoration: none; }
+    .more a:hover { text-decoration: underline; }
 
-    .about-me-body a:hover {
-      border-color: var(--seafoam);
+    @media (max-width: 900px) {
+      .two { grid-template-columns: 1fr; }
+      .path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
-    .video-embed {
-      margin: 2.5rem 0;
-      aspect-ratio: 16/9;
-      width: 100%;
-      max-width: 620px;
-    }
-
-    .video-embed iframe {
-      width: 100%;
-      height: 100%;
-      border: 1px solid var(--rule);
-    }
-
-    .video-caption {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-style: italic;
-      margin-top: 0.5rem;
+    @media (max-width: 560px) {
+      .band { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+      .path { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -74,62 +69,76 @@
   </nav>
 </header>
 
-<main>
-  <h1 class="page-title">About Me</h1>
-  <p class="page-subtitle">Beyond the lab</p>
-  <hr class="section-rule">
+<main class="about">
 
-  <div class="about-me-body">
+  <section class="band dark">
+    <div class="kicker">About me</div>
+    <h1 class="page-title">Beyond the lab</h1>
+    <p class="lead">
+      Hello! This is Trang. I grew up in a small village in Hoa Binh province, northwest Vietnam,
+      where my parents still live. Our village is tucked between towering limestone mountains,
+      where rice paddies blanket the lowland valleys. Very beautiful!
+    </p>
+    <ol class="path">
+      <li><b>Hoa Binh, Vietnam</b><span>Where I grew up</span></li>
+      <li><b>Hanoi</b><span>B.Sc. Geology and M.Sc. Climate Change, Vietnam National University</span></li>
+      <li><b>Long Beach, CA</b><span>M.Sc. Geological Sciences, CSU Long Beach</span></li>
+      <li><b>Tucson, AZ</b><span>Ph.D. candidate, University of Arizona</span></li>
+    </ol>
+  </section>
 
-    <p>
-      Hello! This is Trang. I grew up in a small village in Hoa Binh province, northwest of Vietnam.
-      My parents are still living there. Our village is tucked between towering limestone
-      mountains, where rice paddies blanket the lowland valleys. Very beautiful!
-    </p>
-
-    <h2>Outside Research</h2>
-    <p>
-      Outside the lab, I love doing puzzles and building things. 
-    </p>
-    <p>
-      During COVID, I built a bunk bed for my daughter — I bought a $5 sketch from Etsy
-      for the dimensions, went to Home Depot and Lowe's for materials, and built it in 
-      a princess-castle style. Next on the list: planter boxes.
-    </p>
-    <p>
-      I'm not a very outdoorsy person, but my husband is — he rode his bike from Long Beach, CA,
-      where we live, all the way to Virginia Beach. 
-      So together we enjoy camping, hiking, snowboarding, and road trips as a family.
-    </p>
-    <p> 
-      And one more thing I'm incredibly proud of — when my daughter was just 7 years old, 
-      she was selected as one of 9 finalists in the 2024 NASA Power to Explore Challenge, 
-      a national competition for K-12 students featuring the enabling power of radioisotopes. 
-      Her entry was chosen out of 1,787 submissions from 48 states and Puerto Rico — and 
-      she ended up on NBC LA News! 🎉 She didn't win, but it was such a great journey for her big 
-      imagination — she already has her future career figured out: being a doctor and a NASA astronaut.
-    </p>
-
-    <div class="video-embed">
-      <iframe
-        src="https://www.youtube.com/embed/0OUZEOdS1V0"
-        title="NBC LA News"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen>
-      </iframe>
+  <section class="band">
+    <div class="two">
+      <div class="prose">
+        <div class="kicker">Outside research</div>
+        <h2 class="sec-title">Puzzles, building, and road trips</h2>
+        <p>Outside the lab, I love doing puzzles and building things.</p>
+        <p>
+          During COVID, I built a bunk bed for my daughter. I bought a $5 sketch from Etsy
+          for the dimensions, went to Home Depot and Lowe's for materials, and built it in
+          a princess-castle style. Next on the list: planter boxes.
+        </p>
+        <p>
+          I'm not a very outdoorsy person, but my husband is. He rode his bike from Long Beach, CA,
+          where we live, all the way to Virginia Beach. So together we enjoy camping, hiking,
+          snowboarding, and road trips as a family.
+        </p>
+      </div>
+      <div class="prose">
+        <div class="kicker">Family pride</div>
+        <div class="highlight">
+          <p>
+            When my daughter was just 7 years old, she was selected as one of 9 finalists in the
+            2024 NASA Power to Explore Challenge, a national competition for K-12 students featuring
+            the enabling power of radioisotopes. Her entry was chosen out of 1,787 submissions from
+            48 states and Puerto Rico, and she ended up on NBC LA News! She didn't win, but it was
+            such a great journey for her big imagination. She already has her future career figured
+            out: being a doctor and a NASA astronaut.
+          </p>
+        </div>
+        <div class="video-embed" style="margin-top:1.5rem">
+          <iframe src="https://www.youtube.com/embed/0OUZEOdS1V0" title="NBC LA News: Long Beach first-grader reaches semifinals in NASA competition" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="video-caption">NBC LA News &middot; Long Beach first-grader reaches semifinals in NASA competition</p>
+      </div>
     </div>
-    <p class="video-caption">NBC LA News · Long Beach first-grader reaches semifinalists in NASA competition 🚀</p>
+  </section>
 
-    <h2>Outreach &amp; Community</h2>
-    <p>
-      I volunteered at <em>Shark @ The Beach</em> at Cal State Long Beach in 2022 and 2023 —
-      a public outreach event where we taught kids about landslides and earthquakes, explored different 
-      landforms and how rain forms, and let them peer at minerals and rocks under microscopes. 
-      Seeing kids light up around science is one of my favorite things.
-    </p>
+  <section class="band tint">
+    <div class="prose" style="max-width:52rem">
+      <div class="kicker">Outreach &amp; community</div>
+      <h2 class="sec-title">Sharing science with kids</h2>
+      <p>
+        I volunteered at <em>Shark @ The Beach</em> at Cal State Long Beach in 2022 and 2023, a public
+        outreach event where we taught kids about landslides and earthquakes, explored different
+        landforms and how rain forms, and let them peer at minerals and rocks under microscopes.
+        Seeing kids light up around science is one of my favorite things.
+      </p>
+      <p class="more"><a href="teaching.html">Teaching, service and mentoring &rarr;</a></p>
+    </div>
+  </section>
 
-  </div>
 </main>
 
 <footer>
